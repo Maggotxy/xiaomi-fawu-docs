@@ -59,6 +59,11 @@ section{padding:34px 0}
 .issue .row p{color:var(--sub);margin-top:3px}
 .issue .fix{border-top:1px solid var(--soft2);padding-top:12px;font-size:13.5px;color:var(--sub)}
 .issue .fix b{color:var(--ink)}
+.issue .shot{margin-top:4px}
+.issue .shot img{width:100%;border:1px solid var(--line);border-radius:12px;display:block;background:var(--soft)}
+.issue .shot figcaption{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6}
+.shot-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shot-grid .shot img{height:100%;object-fit:cover}
 
 .table-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -76,6 +81,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 @media (max-width:900px){
   .cards{grid-template-columns:1fr}
   .nav-links{display:none}
+  .shot-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -137,24 +143,37 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
         <div class="top"><h3>主操作与次操作样式同级</h3><span class="tag p1">P1</span></div>
         <div class="row"><b>现象：</b><p>合同库「上传合同」「导出全部台账」、首页「选择模板」等按钮都是浅色描边样式，视觉同级；禁用态与可点击态区分不足。</p></div>
         <div class="fix"><b>调整：</b>主操作（新建对话、上传合同、提交保存）使用品牌色实心按钮、白字；次操作（导出台账、选择模板、查看说明）保持描边或文字按钮；禁用态用浅灰低对比，不用深色实心暗示可点击。</div>
+        <div class="shot-grid">
+          <figure class="shot"><img src="合同库列表.png" alt="合同库列表：上传合同与导出台账按钮现状"><figcaption>合同库：上传合同、导出台账同为浅色描边，主次不分。</figcaption></figure>
+          <figure class="shot"><img src="工作台首页.png" alt="工作台首页：选择模板按钮现状"><figcaption>首页：选择模板按钮与主输入区操作层级偏弱。</figcaption></figure>
+        </div>
       </div>
 
       <div class="issue">
         <div class="top"><h3>顶部导航与左侧菜单重复</h3><span class="tag p1">P1</span></div>
         <div class="row"><b>现象：</b><p>顶部导航和左侧侧栏都列出首页、合同库、用工库、规则库、模板库、公司资料，两套菜单重复出现，分散注意力。</p></div>
         <div class="fix"><b>调整：</b>保留左侧侧栏作为主导航；顶部右侧只放通知、账号、帮助反馈。窄屏（手机/平板）把侧栏收成抽屉，由汉堡按钮打开，避免挤压主内容。</div>
+        <figure class="shot"><img src="工作台首页.png" alt="工作台首页：顶部导航与左侧侧栏重复列出模块"><figcaption>首页顶部导航与左侧侧栏重复出现同一组模块，视线被两套菜单分散。</figcaption></figure>
       </div>
 
       <div class="issue">
         <div class="top"><h3>空状态缺少引导动作</h3><span class="tag p1">P1</span></div>
         <div class="row"><b>现象：</b><p>通知面板、履约日历、规则库等空状态只有说明文字，没有跳转操作的按钮；新用户不知道下一步去哪里。</p></div>
         <div class="fix"><b>调整：</b>每个空状态放主引导按钮：通知/日历空状态 → 合同库设置履约节点；规则库空状态 → 对话提出长期偏好或打开新增规则；合同/用工库空状态 → 上传合同 / 新建用工档案。</div>
+        <div class="shot-grid">
+          <figure class="shot"><img src="通知与履约日历.png" alt="通知与履约日历空状态：只有说明文字"><figcaption>通知与日历空状态仅有说明文字，缺少跳转下一步的按钮。</figcaption></figure>
+          <figure class="shot"><img src="空搜索结果.png" alt="空搜索结果提示现状"><figcaption>搜索无结果时的提示样式，可作为空状态引导按钮的对照参考。</figcaption></figure>
+        </div>
       </div>
 
       <div class="issue">
         <div class="top"><h3>表单缺字段级错误反馈</h3><span class="tag p1">P1</span></div>
         <div class="row"><b>现象：</b><p>密码、规则、账号等表单主要靠保存按钮禁用做反馈；字段下方没有错误提示位；控制台提示密码字段未包裹在 `<form>` 内。</p></div>
         <div class="fix"><b>调整：</b>每个输入框下方预留提示区，非法输入显示具体原因（如密码至少 8 位且含字母和数字）；相关输入归入同一个 `<form>`，支持回车提交、原生校验和读屏识别；错误提示紧贴对应字段。</div>
+        <div class="shot-grid">
+          <figure class="shot"><img src="规则新增表单.png" alt="规则新增表单：字段下方无独立错误提示位"><figcaption>规则表单：字段下方缺少校验提示区，错误只能靠按钮禁用体现。</figcaption></figure>
+          <figure class="shot"><img src="账号安全.png" alt="账号安全页密码字段现状"><figcaption>账号安全：密码字段的校验反馈需要紧贴字段展示。</figcaption></figure>
+        </div>
       </div>
 
     </div>
@@ -174,24 +193,31 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
         <div class="top"><h3>详情页「待补充」字段偏多</h3><span class="tag p2">P2</span></div>
         <div class="row"><b>现象：</b><p>合同/用工详情中对手方、金额、我方身份、岗位、入职日期等默认显示「待补充」，首屏信息密度偏空。</p></div>
         <div class="fix"><b>调整：</b>编辑入口旁显示缺失项数量（如「3 项待补充」）；提供一次性补全引导，把缺失字段集中到一个编辑弹窗；信息不全的记录在列表卡片上用轻量标识提示。</div>
+        <figure class="shot"><img src="用工档案详情.png" alt="用工档案详情：多个字段显示待补充"><figcaption>用工档案详情：对手方、岗位、入职日期等字段默认「待补充」，首屏信息偏空。</figcaption></figure>
       </div>
 
       <div class="issue">
         <div class="top"><h3>列表行边界与选中态不统一</h3><span class="tag p2">P2</span></div>
         <div class="row"><b>现象：</b><p>合同列表各行放在一个大圆角容器内；选中行浅蓝高亮，未选中行分隔边界偏弱；行内图标、标题、辅助信息、时间列层级可再规整。</p></div>
         <div class="fix"><b>调整：</b>统一行高、图标尺寸、辅助文字颜色和右对齐时间列；未选中行保留细分隔线或浅底色；hover 整行轻微反馈；状态标签统一尺寸和圆角。</div>
+        <div class="shot-grid">
+          <figure class="shot"><img src="合同库列表.png" alt="合同库列表行边界与选中态现状"><figcaption>合同列表：行分隔边界偏弱，图标、标题、辅助信息和时间列层级待规整。</figcaption></figure>
+          <figure class="shot"><img src="用工库列表.png" alt="用工库列表行样式现状"><figcaption>用工列表：可与合同列表对照统一行高、辅助文字颜色与状态标签尺寸。</figcaption></figure>
+        </div>
       </div>
 
       <div class="issue">
         <div class="top"><h3>首页空旷区域缺少内容承接</h3><span class="tag p2">P2</span></div>
         <div class="row"><b>现象：</b><p>首页中央是咨询输入卡片，上下留白较大；公司名称和日期排在卡片上方左右两侧。</p></div>
         <div class="fix"><b>调整：</b>卡片下方放最近合同、最近用工档案摘要或常用模板快捷入口；占位文案下方补 2–3 个常见提问示例，降低首次使用门槛。</div>
+        <figure class="shot"><img src="工作台首页.png" alt="工作台首页中央咨询卡片与上下留白"><figcaption>首页中央咨询卡片上下留白较大，缺少最近档案摘要或模板快捷入口承接。</figcaption></figure>
       </div>
 
       <div class="issue">
         <div class="top"><h3>合同默认命名与默认文案</h3><span class="tag p2">P2</span></div>
         <div class="row"><b>现象：</b><p>列表存在「未命名合同」这类默认标题；空状态文案偏说明性，缺少动作指向。</p></div>
         <div class="fix"><b>调整：</b>新建合同默认用「合同 + 创建日期/序号」命名；进入详情后引导补标题；避免未命名记录直接展示给正式用户。</div>
+        <figure class="shot"><img src="合同库列表.png" alt="合同库列表中的未命名合同默认标题"><figcaption>列表中存在「未命名合同」这类默认标题，应改为日期/序号默认命名并引导补全。</figcaption></figure>
       </div>
 
     </div>
@@ -210,24 +236,31 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
         <div class="top"><h3>字号与颜色层级需统一</h3><span class="tag p3">P3</span></div>
         <div class="row"><b>现象：</b><p>标题、正文、辅助文字之间的字号和灰度需要规范；部分辅助文字偏浅，对比偏弱。</p></div>
         <div class="fix"><b>调整：</b>建立三级文字：标题（加粗、深色）、正文（常规、墨色）、辅助说明（小号、中灰）；辅助文字颜色加深到可读范围；图标与文字基线对齐。</div>
+        <figure class="shot"><img src="对话咨询回复.png" alt="对话咨询回复：标题正文辅助文字层级现状"><figcaption>咨询回复区：标题、正文与辅助文字的字号、灰度层级需要统一规范。</figcaption></figure>
       </div>
 
       <div class="issue">
         <div class="top"><h3>加载与失败状态补齐</h3><span class="tag p3">P3</span></div>
         <div class="row"><b>现象：</b><p>列表已有骨架屏加载；加载失败后的重试入口未见明确呈现；中断后历史对话与待确认事项恢复表现待验证。</p></div>
         <div class="fix"><b>调整：</b>骨架屏高度与最终卡片对齐，避免跳动；加载失败显示错误说明加重试按钮；中断恢复后历史对话和待确认事项可回看。</div>
+        <figure class="shot"><img src="合同关键词过滤.png" alt="列表关键词过滤结果作为加载与空状态对照"><figcaption>列表过滤结果可作为加载态、空状态对照；失败重试入口在现有截图中尚未单独捕捉。</figcaption></figure>
       </div>
 
       <div class="issue">
         <div class="top"><h3>危险操作确认与结果反馈</h3><span class="tag p3">P3</span></div>
         <div class="row"><b>现象：</b><p>合同/用工记录可删除；删除前是否有二次确认、保存/导出后的反馈形式待验证。</p></div>
         <div class="fix"><b>调整：</b>删除记录弹确认框并写明不可恢复；保存、导出成功后用轻量 toast 反馈；导出文件提供明确下载入口和状态。</div>
+        <figure class="shot"><img src="用工库列表.png" alt="用工库列表：记录删除操作所在位置"><figcaption>记录列表：删除等危险操作所在位置，需补二次确认弹窗与结果反馈。</figcaption></figure>
       </div>
 
       <div class="issue">
         <div class="top"><h3>基础可访问性</h3><span class="tag p3">P3</span></div>
         <div class="row"><b>现象：</b><p>需要核对输入框 label 关联、键盘可达、焦点样式、颜色对比与弹窗小屏适配。</p></div>
         <div class="fix"><b>调整：</b>输入框与 label 关联；可点击元素键盘可达、焦点可见；图标按钮补充文字或 aria 标注；弹窗在小屏全宽展示，控件触摸目标达到常用尺寸。</div>
+        <div class="shot-grid">
+          <figure class="shot"><img src="登录页.png" alt="登录页输入框与按钮可访问性检查点"><figcaption>登录页：输入框 label 关联、焦点样式与触摸目标尺寸是可访问性检查重点。</figcaption></figure>
+          <figure class="shot"><img src="规则新增表单.png" alt="规则表单控件与标注现状"><figcaption>表单控件需补充文字标注或 aria 说明，保证读屏与键盘操作可用。</figcaption></figure>
+        </div>
       </div>
 
     </div>
