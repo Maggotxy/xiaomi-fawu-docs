@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小觅法务 · 问题清单与优化建议</title>
+<meta name="description" content="小觅法务工作台前端问题明细、已记录缺陷、待验证事项与分级优化建议。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --ink:#16202a; --sub:#4a5664; --muted:#78838f; --line:#e5e9ee;
+  --bg:#f7f8fa; --card:#ffffff; --soft:#f1f4f8; --soft2:#eaeef3;
+  --brand:#1f5fe0; --brand-deep:#1748a8; --gold:#a97e35; --danger:#b3382f;
+  --radius:16px; --shadow:0 12px 32px rgba(22,32,42,.10);
+  --serif:"Songti SC","Noto Serif SC","SimSun",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--brand);text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-weight:700;font-size:18px}
+.brand span{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
+.nav-links{display:flex;gap:22px;font-size:14px}
+.nav-links a{color:var(--sub)}
+.nav-links a:hover{color:var(--brand)}
+
+header.page{padding:52px 0 30px}
+.page h1{font-family:var(--serif);font-size:32px;line-height:1.3;margin-bottom:14px}
+.page .lead{color:var(--sub);font-size:15px;max-width:760px}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.meta-row span{font-size:12.5px;color:var(--sub);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+
+section{padding:34px 0}
+.section-head{margin-bottom:22px}
+.section-head .kicker{font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:8px}
+.section-head h2{font-family:var(--serif);font-size:24px;margin-bottom:8px}
+.section-head p{color:var(--sub);font-size:14.5px;max-width:760px}
+
+.good{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:10px}
+.good li{list-style:none;font-size:14px;color:var(--sub);display:flex;gap:10px}
+.good li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand);margin-top:10px;flex:none}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.issue{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:12px}
+.issue .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.issue h3{font-size:16px}
+.tag{font-size:12px;border-radius:999px;padding:3px 11px;white-space:nowrap}
+.tag.p1{background:#fdeceb;color:var(--danger)}
+.tag.p2{background:#eaf1ff;color:var(--brand)}
+.tag.p3{background:var(--soft);color:var(--sub)}
+.tag.p4{background:#f3ece0;color:var(--gold)}
+.issue .row{font-size:13.5px}
+.issue .row b{color:var(--ink)}
+.issue .row p{color:var(--sub);margin-top:3px}
+.issue .fix{border-top:1px solid var(--soft2);padding-top:12px;font-size:13.5px;color:var(--sub)}
+.issue .fix b{color:var(--ink)}
+
+.table-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:13px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-weight:600}
+td{color:var(--sub)}
+tr:last-child td{border-bottom:none}
+
+.note{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:22px;font-size:13.5px;color:var(--sub);display:grid;gap:10px}
+.note b{color:var(--ink)}
+
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;margin-top:16px}
+.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .cards{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">小觅法务<span>问题清单与优化建议</span></div>
+    <div class="nav-links">
+      <a href="index.html">返回产品介绍</a>
+      <a href="#p1">P1 优先项</a>
+      <a href="#p2">P2 布局信息</a>
+      <a href="#p3">P3 细节反馈</a>
+      <a href="#verify">待验证事项</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page">
+  <div class="wrap">
+    <h1>工作台前端问题明细与分级优化建议</h1>
+    <p class="lead">本页汇总前三轮登录后走查、表单与搜索交互测试、页面截图中观察到的全部前端问题；每条包含现象、调整方向和优先级。法律结论准确性、后端性能与定价策略不在本页范围内。</p>
+    <div class="meta-row">
+      <span>范围：产品 Web 工作台界面与交互</span>
+      <span>视角：AI 辅助内测</span>
+      <span>整理时间：2026-12-01</span>
+      <span>事实依据：测试记录 + 实际页面截图</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">BASELINE</div>
+      <h2>现有基础：这些部分保持不动</h2>
+      <p>先明确已经成立的基础，避免优化时把干净的部分改乱。</p>
+    </div>
+    <ul class="good">
+      <li>浅色底配白色卡片的整体基调干净，没有过重装饰。</li>
+      <li>侧栏对话列表与关键词搜索入口位置清晰，历史对话可检索。</li>
+      <li>模块选中态用浅蓝标识，导航位置容易理解。</li>
+      <li>法规依据可点开进入详情，追溯链路在界面上完整可见。</li>
+      <li>关键词过滤正常返回结果；无匹配时给出空结果提示。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="p1">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">PRIORITY P1</div>
+      <h2>影响主次层级与关键反馈的优先项</h2>
+      <p>先处理按钮层级、导航重复、空状态引导和表单反馈这四类直接影响首次使用判断的问题。</p>
+    </div>
+    <div class="cards">
+
+      <div class="issue">
+        <div class="top"><h3>主操作与次操作样式同级</h3><span class="tag p1">P1</span></div>
+        <div class="row"><b>现象：</b><p>合同库「上传合同」「导出全部台账」、首页「选择模板」等按钮都是浅色描边样式，视觉同级；禁用态与可点击态区分不足。</p></div>
+        <div class="fix"><b>调整：</b>主操作（新建对话、上传合同、提交保存）使用品牌色实心按钮、白字；次操作（导出台账、选择模板、查看说明）保持描边或文字按钮；禁用态用浅灰低对比，不用深色实心暗示可点击。</div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>顶部导航与左侧菜单重复</h3><span class="tag p1">P1</span></div>
+        <div class="row"><b>现象：</b><p>顶部导航和左侧侧栏都列出首页、合同库、用工库、规则库、模板库、公司资料，两套菜单重复出现，分散注意力。</p></div>
+        <div class="fix"><b>调整：</b>保留左侧侧栏作为主导航；顶部右侧只放通知、账号、帮助反馈。窄屏（手机/平板）把侧栏收成抽屉，由汉堡按钮打开，避免挤压主内容。</div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>空状态缺少引导动作</h3><span class="tag p1">P1</span></div>
+        <div class="row"><b>现象：</b><p>通知面板、履约日历、规则库等空状态只有说明文字，没有跳转操作的按钮；新用户不知道下一步去哪里。</p></div>
+        <div class="fix"><b>调整：</b>每个空状态放主引导按钮：通知/日历空状态 → 合同库设置履约节点；规则库空状态 → 对话提出长期偏好或打开新增规则；合同/用工库空状态 → 上传合同 / 新建用工档案。</div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>表单缺字段级错误反馈</h3><span class="tag p1">P1</span></div>
+        <div class="row"><b>现象：</b><p>密码、规则、账号等表单主要靠保存按钮禁用做反馈；字段下方没有错误提示位；控制台提示密码字段未包裹在 `<form>` 内。</p></div>
+        <div class="fix"><b>调整：</b>每个输入框下方预留提示区，非法输入显示具体原因（如密码至少 8 位且含字母和数字）；相关输入归入同一个 `<form>`，支持回车提交、原生校验和读屏识别；错误提示紧贴对应字段。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="p2">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">PRIORITY P2</div>
+      <h2>布局、信息密度与默认信息完整度</h2>
+      <p>解决详情页空旷、列表层级不统一、首页留白过大和默认命名问题。</p>
+    </div>
+    <div class="cards">
+
+      <div class="issue">
+        <div class="top"><h3>详情页「待补充」字段偏多</h3><span class="tag p2">P2</span></div>
+        <div class="row"><b>现象：</b><p>合同/用工详情中对手方、金额、我方身份、岗位、入职日期等默认显示「待补充」，首屏信息密度偏空。</p></div>
+        <div class="fix"><b>调整：</b>编辑入口旁显示缺失项数量（如「3 项待补充」）；提供一次性补全引导，把缺失字段集中到一个编辑弹窗；信息不全的记录在列表卡片上用轻量标识提示。</div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>列表行边界与选中态不统一</h3><span class="tag p2">P2</span></div>
+        <div class="row"><b>现象：</b><p>合同列表各行放在一个大圆角容器内；选中行浅蓝高亮，未选中行分隔边界偏弱；行内图标、标题、辅助信息、时间列层级可再规整。</p></div>
+        <div class="fix"><b>调整：</b>统一行高、图标尺寸、辅助文字颜色和右对齐时间列；未选中行保留细分隔线或浅底色；hover 整行轻微反馈；状态标签统一尺寸和圆角。</div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>首页空旷区域缺少内容承接</h3><span class="tag p2">P2</span></div>
+        <div class="row"><b>现象：</b><p>首页中央是咨询输入卡片，上下留白较大；公司名称和日期排在卡片上方左右两侧。</p></div>
+        <div class="fix"><b>调整：</b>卡片下方放最近合同、最近用工档案摘要或常用模板快捷入口；占位文案下方补 2–3 个常见提问示例，降低首次使用门槛。</div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>合同默认命名与默认文案</h3><span class="tag p2">P2</span></div>
+        <div class="row"><b>现象：</b><p>列表存在「未命名合同」这类默认标题；空状态文案偏说明性，缺少动作指向。</p></div>
+        <div class="fix"><b>调整：</b>新建合同默认用「合同 + 创建日期/序号」命名；进入详情后引导补标题；避免未命名记录直接展示给正式用户。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="p3">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">PRIORITY P3</div>
+      <h2>视觉细节、加载反馈与可访问性</h2>
+    </div>
+    <div class="cards">
+
+      <div class="issue">
+        <div class="top"><h3>字号与颜色层级需统一</h3><span class="tag p3">P3</span></div>
+        <div class="row"><b>现象：</b><p>标题、正文、辅助文字之间的字号和灰度需要规范；部分辅助文字偏浅，对比偏弱。</p></div>
+        <div class="fix"><b>调整：</b>建立三级文字：标题（加粗、深色）、正文（常规、墨色）、辅助说明（小号、中灰）；辅助文字颜色加深到可读范围；图标与文字基线对齐。</div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>加载与失败状态补齐</h3><span class="tag p3">P3</span></div>
+        <div class="row"><b>现象：</b><p>列表已有骨架屏加载；加载失败后的重试入口未见明确呈现；中断后历史对话与待确认事项恢复表现待验证。</p></div>
+        <div class="fix"><b>调整：</b>骨架屏高度与最终卡片对齐，避免跳动；加载失败显示错误说明加重试按钮；中断恢复后历史对话和待确认事项可回看。</div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>危险操作确认与结果反馈</h3><span class="tag p3">P3</span></div>
+        <div class="row"><b>现象：</b><p>合同/用工记录可删除；删除前是否有二次确认、保存/导出后的反馈形式待验证。</p></div>
+        <div class="fix"><b>调整：</b>删除记录弹确认框并写明不可恢复；保存、导出成功后用轻量 toast 反馈；导出文件提供明确下载入口和状态。</div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>基础可访问性</h3><span class="tag p3">P3</span></div>
+        <div class="row"><b>现象：</b><p>需要核对输入框 label 关联、键盘可达、焦点样式、颜色对比与弹窗小屏适配。</p></div>
+        <div class="fix"><b>调整：</b>输入框与 label 关联；可点击元素键盘可达、焦点可见；图标按钮补充文字或 aria 标注；弹窗在小屏全宽展示，控件触摸目标达到常用尺寸。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="p4">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">PRIORITY P4</div>
+      <h2>待核心流程打通后补齐的前端界面</h2>
+      <p>以下对应合同审查全流程；目前这部分界面尚未在走查中完整出现，需要产品流程确定后再排前端页面。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:26%">界面模块</th><th>需要呈现的内容</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>上传解析进度</td><td>文件接受状态、解析耗时、主体/标的/金额等要素抽取结果可见且与原文一致。</td></tr>
+          <tr><td>风险清单</td><td>风险项分级、对应条款位置；每条可跳转到原文并高亮显示。</td></tr>
+          <tr><td>采纳 / 保留状态</td><td>风险项两种处理状态可区分，结论区同步更新。</td></tr>
+          <tr><td>修订稿预览与导出</td><td>Word 修订痕迹与批注保留；导出下载状态可见；占位字段、双方名称无错乱。</td></tr>
+          <tr><td>附件多版本列表</td><td>同名多文件的版本区分与覆盖提示。</td></tr>
+          <tr><td>规则入库确认卡片</td><td>对话提出长期偏好 → 管理员确认 → 规则保存 → 后续对话引用的界面闭环。</td></tr>
+          <tr><td>成员邀请与角色权限</td><td>邀请链接与有效期；所有者、管理员、合同编辑、只读四类角色可见范围说明。</td></tr>
+          <tr><td>台账导出结果入口</td><td>导出文件格式与字段完整性（对手方、金额、合同类型、履约节点、状态等）在界面可核对。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="verify">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">REGRESSION &amp; OPEN ITEMS</div>
+      <h2>已记录缺陷回归表与待验证事项</h2>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:18px">
+      <table>
+        <thead>
+          <tr><th style="width:12%">编号</th><th style="width:30%">问题</th><th>前端建议方向</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>P1-1</td><td>法规依据链接与纯文本条目重复展示</td><td>同一依据只保留一个可点入口，列表去重合并。</td></tr>
+          <tr><td>P2-1</td><td>密码校验反馈弱，字段下无独立提示</td><td>手机号合法后再提示密码规则，提示紧贴对应字段。</td></tr>
+          <tr><td>P2-2</td><td>规则/账号/反馈表单缺字段级错误文案</td><td>字段下方预留校验提示区，非法输入给出具体原因。</td></tr>
+          <tr><td>P2-3</td><td>密码字段未包进 `<form>`</td><td>输入归入表单，支持原生校验、回车提交与读屏识别。</td></tr>
+          <tr><td>P3-1</td><td>详情页待补充字段偏多</td><td>缺失项计数 + 一次性补全引导。</td></tr>
+          <tr><td>P3-2</td><td>通知/日历空状态缺引导动作</td><td>空状态补跳转对应操作页面的按钮。</td></tr>
+          <tr><td>P3-4</td><td>旧演示数据缺清空入口</td><td>提供清空演示数据或批量归档的管理手段。</td></tr>
+          <tr><td>P3-5</td><td>说明页互跳偶发请求中断（ERR_ABORTED）</td><td>弱网/慢网复测页面切换中断表现，必要时加加载与重试提示。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:12%">编号</th><th style="width:30%">待验证事项</th><th>当前状态</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>V-1</td><td>模板「保存为企业模板」后是否进入「企业自有模板」分类</td><td>未实际保存，联动未验证。</td></tr>
+          <tr><td>V-2</td><td>规则入库链路：对话确认长期偏好 → 确认保存 → 后续对话自动引用</td><td>链路未走通，待验证。</td></tr>
+          <tr><td>V-3</td><td>台账导出：文件格式与字段完整性</td><td>未导出核对，待验证。</td></tr>
+          <tr><td>V-4</td><td>成员邀请与角色权限：链接有效期、四类角色可见范围差异</td><td>未实际邀请验证。</td></tr>
+          <tr><td>V-5</td><td>异常文件边界：空文件、扫描件 OCR、损坏文件、超大文件、加密 PDF、同名多版本、超长文本、中途断网</td><td>前端展示与错误提示分支待覆盖。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="note">
+      <div><b>观察边界说明：</b>本页问题来自界面走查与截图记录，未改动产品代码；标注「待验证」的条目需要在实际操作链路、授权操作或脱敏合同样本下进一步确认。AI 生成内容仅供参考，不构成法律建议；正式法律判断需结合具体场景由专业人员复核。</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>小觅法务 · 工作台前端问题清单</div>
+    <div><a href="index.html">返回产品介绍页</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
