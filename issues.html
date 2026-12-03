@@ -141,11 +141,11 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
       <div class="issue">
         <div class="top"><h3>主操作与次操作样式同级</h3><span class="tag p1">P1</span></div>
-        <div class="row"><b>现象：</b><p>合同库「上传合同」「导出全部台账」、首页「选择模板」等按钮都是浅色描边样式，视觉同级；禁用态与可点击态区分不足。</p></div>
+        <div class="row"><b>现象：</b><p>合同库「上传合同」「导出全部台账」同为浅色描边按钮、视觉同级；首页输入卡片内「上传文件」「选择模板」是文字链接，与发送按钮的主次也不够分明；禁用态与可点击态区分不足。</p></div>
         <div class="fix"><b>调整：</b>主操作（新建对话、上传合同、提交保存）使用品牌色实心按钮、白字；次操作（导出台账、选择模板、查看说明）保持描边或文字按钮；禁用态用浅灰低对比，不用深色实心暗示可点击。</div>
         <div class="shot-grid">
           <figure class="shot"><img src="合同库列表.png" alt="合同库列表：上传合同与导出台账按钮现状"><figcaption>合同库：上传合同、导出台账同为浅色描边，主次不分。</figcaption></figure>
-          <figure class="shot"><img src="工作台首页.png" alt="工作台首页：选择模板按钮现状"><figcaption>首页：选择模板按钮与主输入区操作层级偏弱。</figcaption></figure>
+          <figure class="shot"><img src="工作台首页.png" alt="工作台首页输入卡片内的上传文件与选择模板文字链接"><figcaption>首页输入卡片：「上传文件」「选择模板」是文字链接，主次层级可再区分。</figcaption></figure>
         </div>
       </div>
 
@@ -168,11 +168,11 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
       <div class="issue">
         <div class="top"><h3>表单缺字段级错误反馈</h3><span class="tag p1">P1</span></div>
-        <div class="row"><b>现象：</b><p>密码、规则、账号等表单主要靠保存按钮禁用做反馈；字段下方没有错误提示位；控制台提示密码字段未包裹在 `<form>` 内。</p></div>
-        <div class="fix"><b>调整：</b>每个输入框下方预留提示区，非法输入显示具体原因（如密码至少 8 位且含字母和数字）；相关输入归入同一个 `<form>`，支持回车提交、原生校验和读屏识别；错误提示紧贴对应字段。</div>
+        <div class="row"><b>现象：</b><p>密码、规则、账号等表单主要靠保存按钮禁用做反馈；字段下方没有错误提示位；控制台提示密码字段未包裹在 `&lt;form&gt;` 内。</p></div>
+        <div class="fix"><b>调整：</b>每个输入框下方预留提示区，非法输入显示具体原因（如密码至少 8 位且含字母和数字）；相关输入归入同一个 `&lt;form&gt;`，支持回车提交、原生校验和读屏识别；错误提示紧贴对应字段。</div>
         <div class="shot-grid">
           <figure class="shot"><img src="规则新增表单.png" alt="规则新增表单：字段下方无独立错误提示位"><figcaption>规则表单：字段下方缺少校验提示区，错误只能靠按钮禁用体现。</figcaption></figure>
-          <figure class="shot"><img src="账号安全.png" alt="账号安全页密码字段现状"><figcaption>账号安全：密码字段的校验反馈需要紧贴字段展示。</figcaption></figure>
+          <figure class="shot"><img src="账号安全.png" alt="账号安全页：密码规则说明所在行"><figcaption>账号安全页仅展示密码规则说明文字；密码输入框在「修改密码」弹窗内，暂无弹窗截图，本图为邻近界面对照。</figcaption></figure>
         </div>
       </div>
 
@@ -220,6 +220,13 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
         <figure class="shot"><img src="合同库列表.png" alt="合同库列表中的未命名合同默认标题"><figcaption>列表中存在「未命名合同」这类默认标题，应改为日期/序号默认命名并引导补全。</figcaption></figure>
       </div>
 
+      <div class="issue">
+        <div class="top"><h3>列表摘要残留 Markdown 标记</h3><span class="tag p2">P2</span></div>
+        <div class="row"><b>现象：</b><p>用工库档案卡片的摘要直接截取 AI 回复原文，<code>#</code> 标题符号、<code>**</code> 加粗符号等 Markdown 标记未清洗或渲染，原样显示在列表中（归档截图里两张卡片摘要均可见）。</p></div>
+        <div class="fix"><b>调整：</b>摘要入库前做纯文本清洗，去除 <code>#</code>、<code>**</code>、反引号等标记后再截断展示；列表摘要不要直接复用对话正文的 Markdown 源串。</div>
+        <figure class="shot"><img src="用工库列表.png" alt="用工库列表：卡片摘要中残留 Markdown 标记"><figcaption>用工库列表：卡片摘要中 <code>#</code>、<code>**</code> 等标记原样展示，未做纯文本清洗。</figcaption></figure>
+      </div>
+
     </div>
   </div>
 </section>
@@ -250,7 +257,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
         <div class="top"><h3>危险操作确认与结果反馈</h3><span class="tag p3">P3</span></div>
         <div class="row"><b>现象：</b><p>合同/用工记录可删除；删除前是否有二次确认、保存/导出后的反馈形式待验证。</p></div>
         <div class="fix"><b>调整：</b>删除记录弹确认框并写明不可恢复；保存、导出成功后用轻量 toast 反馈；导出文件提供明确下载入口和状态。</div>
-        <figure class="shot"><img src="用工库列表.png" alt="用工库列表：记录删除操作所在位置"><figcaption>记录列表：删除等危险操作所在位置，需补二次确认弹窗与结果反馈。</figcaption></figure>
+        <figure class="shot"><img src="用工库列表.png" alt="用工库列表：记录列表邻近界面"><figcaption>记录列表为邻近界面对照；删除入口在档案详情页，二次确认弹窗暂无专门截图，待补录。</figcaption></figure>
       </div>
 
       <div class="issue">
@@ -310,7 +317,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
           <tr><td>P1-1</td><td>法规依据链接与纯文本条目重复展示</td><td>同一依据只保留一个可点入口，列表去重合并。</td></tr>
           <tr><td>P2-1</td><td>密码校验反馈弱，字段下无独立提示</td><td>手机号合法后再提示密码规则，提示紧贴对应字段。</td></tr>
           <tr><td>P2-2</td><td>规则/账号/反馈表单缺字段级错误文案</td><td>字段下方预留校验提示区，非法输入给出具体原因。</td></tr>
-          <tr><td>P2-3</td><td>密码字段未包进 `<form>`</td><td>输入归入表单，支持原生校验、回车提交与读屏识别。</td></tr>
+          <tr><td>P2-3</td><td>密码字段未包进 `&lt;form&gt;`</td><td>输入归入表单，支持原生校验、回车提交与读屏识别。</td></tr>
           <tr><td>P3-1</td><td>详情页待补充字段偏多</td><td>缺失项计数 + 一次性补全引导。</td></tr>
           <tr><td>P3-2</td><td>通知/日历空状态缺引导动作</td><td>空状态补跳转对应操作页面的按钮。</td></tr>
           <tr><td>P3-4</td><td>旧演示数据缺清空入口</td><td>提供清空演示数据或批量归档的管理手段。</td></tr>
