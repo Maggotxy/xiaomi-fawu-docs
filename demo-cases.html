@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黄金案例演示集 · 小觅法务</title>
+<meta name="description" content="小觅法务对外演示黄金案例：3 个合同审查、3 个合同起草、5 个用工与合同咨询，附工作台实拍截图与导出合同 Word 文件。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --ink:#16202a; --sub:#4a5664; --muted:#78838f; --line:#e5e9ee;
+  --bg:#f7f8fa; --card:#ffffff; --soft:#f1f4f8; --soft2:#eaeef3;
+  --brand:#1f5fe0; --brand-deep:#1748a8; --gold:#a97e35;
+  --radius:16px; --shadow:0 12px 32px rgba(22,32,42,.10);
+  --serif:"Songti SC","Noto Serif SC","SimSun",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--brand);text-decoration:none}
+img{max-width:100%;display:block}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none;color:var(--ink)}
+.brand-mark{width:27px;height:27px;flex:none}
+.brand .word{font-weight:700;font-size:18px;letter-spacing:.5px;white-space:nowrap}
+.brand span{color:var(--muted);font-weight:400;font-size:13px;margin-left:2px;white-space:nowrap}
+.nav-links{display:flex;gap:26px;font-size:14px;align-items:center}
+.nav-links a{color:var(--sub)}
+.nav-links a:hover{color:var(--brand)}
+.nav-links a.active{color:var(--brand);font-weight:600}
+.nav-cta{display:inline-flex;align-items:center;background:var(--brand);color:#fff!important;border-radius:10px;padding:8px 16px;font-weight:600;font-size:14px}
+.nav-cta:hover{background:var(--brand-deep)}
+.nav-cta-mobile{display:none}
+
+header.page{padding:52px 0 30px}
+header.page h1{font-family:var(--serif);font-size:32px;line-height:1.35;font-weight:700;margin-bottom:14px}
+header.page p.lead{color:var(--sub);font-size:15.5px;max-width:760px;margin-bottom:18px}
+.meta-row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.meta-row span{font-size:13px;color:var(--sub);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+.zip-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:11px 20px;font-size:15px;font-weight:600}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-deep)}
+.btn-ghost{border:1px solid var(--line);color:var(--sub);background:var(--card)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+
+section{padding:36px 0}
+.band{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-head{margin-bottom:24px}
+.section-head .kicker{font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:8px}
+.section-head h2{font-family:var(--serif);font-size:25px;font-weight:700;margin-bottom:10px}
+.section-head p{color:var(--sub);font-size:15px;max-width:760px}
+
+.case-list{display:grid;gap:24px}
+.case-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.case-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.case-no{font-size:12.5px;color:var(--brand);font-weight:700;letter-spacing:1.5px;margin-bottom:6px}
+.case-head h3{font-size:18px;margin-bottom:6px}
+.scene{font-size:13.5px;color:var(--sub)}
+.case-tags{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
+.tag{font-size:12.5px;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.tag.type{background:#eaf1ff;color:var(--brand-deep);border:1px solid #d7e5ff}
+.tag.reuse{background:var(--soft);color:var(--sub);border:1px solid var(--line)}
+.tag.new{background:#fbf5ea;color:var(--gold);border:1px solid #ecdcbf}
+
+.q-bubble{background:var(--soft);border-left:3px solid var(--brand);border-radius:12px;padding:14px 18px;margin-bottom:18px}
+.q-label{font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:6px}
+.q-bubble p{font-size:15px;color:var(--ink)}
+
+.shot-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.shot-grid.one{grid-template-columns:1fr}
+.shot{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shot .thumb{background:var(--soft2);border-bottom:1px solid var(--line)}
+.shot .thumb img{width:100%;height:auto;object-fit:contain;object-position:top}
+.shot figcaption{padding:12px 16px;font-size:13px;color:var(--sub)}
+
+.file-row{display:flex;gap:12px;flex-wrap:wrap;border-top:1px solid var(--soft2);padding-top:16px}
+.file-link{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--sub);border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 14px}
+.file-link:hover{border-color:var(--brand);color:var(--brand)}
+.file-ic{width:24px;height:24px;border-radius:7px;background:var(--soft2);color:var(--brand-deep);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.file-link.doc .file-ic{background:#eaf1ff;color:var(--brand)}
+
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;margin-top:20px}
+.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-contact{margin-top:14px;display:grid;gap:5px;color:var(--muted);font-size:13px;line-height:1.8}
+.footer-contact a{color:var(--sub);border-bottom:1px solid var(--line)}
+.disclaimer{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:16px 18px;font-size:13px;color:var(--sub);margin:8px 0 20px}
+
+@media (max-width:900px){
+  .shot-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .nav-cta-mobile{display:inline-flex}
+  .brand span{display:none}
+  header.page h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="小觅法务首页">
+      <svg class="brand-mark" width="27" height="27" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4.26 2 L20.31 9.89 V30.02 L4.17 38 Z M35.74 11.22 L24.03 17.07 L23.95 30.02 L35.83 38 Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg>
+      <span class="word">小觅法务</span><span>黄金案例演示集</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">产品介绍</a>
+      <a href="issues.html">问题清单</a>
+      <a href="messaging.html">口径定稿</a>
+      <a href="report-r8.html">R8 验收报告</a>
+      <a href="demo-cases.html" class="active">案例演示</a>
+      <a href="https://mjvia.com" target="_blank" rel="noopener">官网</a>
+      <a class="nav-cta" href="https://app.mjvia.com/" target="_blank" rel="noopener">进入工作台</a>
+    </div>
+    <a class="nav-cta nav-cta-mobile" href="https://app.mjvia.com/" target="_blank" rel="noopener">进入工作台</a>
+  </div>
+</nav>
+
+<header class="page">
+  <div class="wrap">
+    <h1>黄金案例演示集：审查 · 起草 · 咨询 11 例</h1>
+    <p class="lead">案例均来自中小企业日常法务与 HR 场景，提问采用真实口语表述；每例附工作台实拍截图，审查与起草案例另附从工作台导出的合同 Word 文件，问题原文一并归档，可用于现场演示。</p>
+    <div class="meta-row">
+      <span>合同审查 · 3 例（上传 Word）</span>
+      <span>合同起草 · 3 例（模板生成）</span>
+      <span>用工与合同咨询 · 5 例</span>
+      <span>工作台：app.mjvia.com</span>
+    </div>
+    <div class="zip-row">
+      <a class="btn btn-primary" href="demo-cases.zip" download>下载全部案例素材包（ZIP）</a>
+      <a class="btn btn-ghost" href="https://app.mjvia.com/" target="_blank" rel="noopener">前往工作台查看</a>
+    </div>
+  </div>
+</header>
+
+
+    <section id="review">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">合同审查</div>
+          <h2>合同审查 · 3 个案例</h2>
+          <p>上传 Word 合同，逐条指出风险条款、原文定位、可能后果与修改建议，并导出对外修订稿。</p>
+        </div>
+        <div class="case-list">
+    <article class="case-card" id="review-01-equipment">
+      <header class="case-head">
+        <div class="case-titles">
+          <div class="case-no">案例 01</div>
+          <h3>设备采购合同审查</h3>
+          <p class="scene">采购数控车床等生产设备，作为买方审查供应商合同</p>
+        </div>
+        <div class="case-tags"><span class="tag type">合同审查</span><span class="tag reuse">前期验收会话证据 · 本轮复用</span></div>
+      </header>
+      <div class="q-bubble">
+        <div class="q-label">用户提问（演示原话）</div>
+        <p>这是我们要跟设备供应商签的采购合同，按公司常用规则帮我审一遍，看看哪些条款对我们买方不利，逐条说清楚风险和修改建议。</p>
+      </div>
+      <div class="shot-grid"><figure class="shot"><div class="thumb"><img src="demo-cases/review-01-equipment/review-01-review.png" alt="设备采购合同审查 · 上传 Word 合同后的条款级审查意见：规则命中、原文定位、可能后果与修改建议齐全。" loading="lazy"></div><figcaption>上传 Word 合同后的条款级审查意见：规则命中、原文定位、可能后果与修改建议齐全。</figcaption></figure><figure class="shot"><div class="thumb"><img src="demo-cases/review-01-equipment/review-01-revision.png" alt="设备采购合同审查 · 局部修订：质保、维保按要求调整，违约金与付款方式等未改动条款原样保留。" loading="lazy"></div><figcaption>局部修订：质保、维保按要求调整，违约金与付款方式等未改动条款原样保留。</figcaption></figure></div>
+      <div class="file-row"><a class="file-link" href="demo-cases/review-01-equipment/question.md" target="_blank" rel="noopener"><span class="file-ic">Q</span>问题原文（Markdown）</a><a class="file-link doc" href="demo-cases/review-01-equipment/source-equipment-purchase.docx" download><span class="file-ic">W</span>上传的原始合同（Word）</a><a class="file-link doc" href="demo-cases/review-01-equipment/review-01-contract-revision.docx" download><span class="file-ic">W</span>工作台导出的对外修订稿（Word）</a></div>
+    </article>
+
+    <article class="case-card" id="review-02-office-lease">
+      <header class="case-head">
+        <div class="case-titles">
+          <div class="case-no">案例 02</div>
+          <h3>办公室租赁合同审查</h3>
+          <p class="scene">公司承租写字楼办公室，审查三年租期合同的租金涨幅、押金与管辖条款</p>
+        </div>
+        <div class="case-tags"><span class="tag type">合同审查</span><span class="tag new">本轮演示新跑</span></div>
+      </header>
+      <div class="q-bubble">
+        <div class="q-label">用户提问（演示原话）</div>
+        <p>办公室租赁合同要签三年，你帮我们承租方看看这份合同，重点看租金涨幅、押金和管辖这些条款有没有坑，给修改建议。</p>
+      </div>
+      <div class="shot-grid"><figure class="shot"><div class="thumb"><img src="demo-cases/review-02-office-lease/review-02-review-top.png" alt="办公室租赁合同审查 · 审查结论与逐条修改建议：租金涨幅、押金退还、管辖约定逐项提示风险。" loading="lazy"></div><figcaption>审查结论与逐条修改建议：租金涨幅、押金退还、管辖约定逐项提示风险。</figcaption></figure><figure class="shot"><div class="thumb"><img src="demo-cases/review-02-office-lease/review-02-review-bottom.png" alt="办公室租赁合同审查 · 后续条款意见与修订稿生成结果。" loading="lazy"></div><figcaption>后续条款意见与修订稿生成结果。</figcaption></figure></div>
+      <div class="file-row"><a class="file-link" href="demo-cases/review-02-office-lease/question.md" target="_blank" rel="noopener"><span class="file-ic">Q</span>问题原文（Markdown）</a><a class="file-link doc" href="demo-cases/review-02-office-lease/source-office-lease.docx" download><span class="file-ic">W</span>上传的原始合同（Word）</a><a class="file-link doc" href="demo-cases/review-02-office-lease/review-02-contract-revision.docx" download><span class="file-ic">W</span>工作台导出的对外修订稿（Word）</a></div>
+    </article>
+
+    <article class="case-card" id="review-03-outsourcing">
+      <header class="case-head">
+        <div class="case-titles">
+          <div class="case-no">案例 03</div>
+          <h3>保洁服务外包合同审查</h3>
+          <p class="scene">公司将办公保洁外包给物业服务商，作为甲方审查乙方拟定的外包合同</p>
+        </div>
+        <div class="case-tags"><span class="tag type">合同审查</span><span class="tag new">本轮演示新跑</span></div>
+      </header>
+      <div class="q-bubble">
+        <div class="q-label">用户提问（演示原话）</div>
+        <p>这份保洁外包服务合同是对方拟的，我们作为甲方，帮我看看服务标准、验收、付款和解约条款有没有风险，给出修改意见。</p>
+      </div>
+      <div class="shot-grid"><figure class="shot"><div class="thumb"><img src="demo-cases/review-03-outsourcing/review-03-review-top.png" alt="保洁服务外包合同审查 · 审查结论：服务标准、验收、付款、解约四处偏向乙方，逐条给出修改意见。" loading="lazy"></div><figcaption>审查结论：服务标准、验收、付款、解约四处偏向乙方，逐条给出修改意见。</figcaption></figure><figure class="shot"><div class="thumb"><img src="demo-cases/review-03-outsourcing/review-03-review-bottom.png" alt="保洁服务外包合同审查 · 后续条款风险提示与修订稿生成结果。" loading="lazy"></div><figcaption>后续条款风险提示与修订稿生成结果。</figcaption></figure></div>
+      <div class="file-row"><a class="file-link" href="demo-cases/review-03-outsourcing/question.md" target="_blank" rel="noopener"><span class="file-ic">Q</span>问题原文（Markdown）</a><a class="file-link doc" href="demo-cases/review-03-outsourcing/source-cleaning-outsourcing.docx" download><span class="file-ic">W</span>上传的原始合同（Word）</a><a class="file-link doc" href="demo-cases/review-03-outsourcing/review-03-contract-revision.docx" download><span class="file-ic">W</span>工作台导出的对外修订稿（Word）</a></div>
+    </article></div>
+      </div>
+    </section>
+    <section id="draft">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">合同起草</div>
+          <h2>合同起草 · 3 个案例</h2>
+          <p>选择合同模板，将双方主体、标的、金额、期限等事实写入合同正文，导出可继续填写的 Word 初稿。</p>
+        </div>
+        <div class="case-list">
+    <article class="case-card" id="draft-01-labor-contract">
+      <header class="case-head">
+        <div class="case-titles">
+          <div class="case-no">案例 04</div>
+          <h3>仓库管理员劳动合同起草</h3>
+          <p class="scene">企业新招仓库管理员，基于劳动合同模板生成合同初稿并回填关键事实</p>
+        </div>
+        <div class="case-tags"><span class="tag type">合同起草</span><span class="tag reuse">前期验收会话证据 · 本轮复用</span></div>
+      </header>
+      <div class="q-bubble">
+        <div class="q-label">用户提问（演示原话）</div>
+        <p>用劳动合同模板起草一份仓库管理员合同，合同期限三年，试用期两个月，员工叫张伟，岗位是仓库管理。</p>
+      </div>
+      <div class="shot-grid"><figure class="shot"><div class="thumb"><img src="demo-cases/draft-01-labor-contract/draft-01-list.png" alt="仓库管理员劳动合同起草 · 草稿生成：待填写槽位在会话卡片中逐项列出。" loading="lazy"></div><figcaption>草稿生成：待填写槽位在会话卡片中逐项列出。</figcaption></figure><figure class="shot"><div class="thumb"><img src="demo-cases/draft-01-labor-contract/draft-01-document.png" alt="仓库管理员劳动合同起草 · 合同正文：甲方公司名称、乙方姓名、岗位等已知事实回填到位。" loading="lazy"></div><figcaption>合同正文：甲方公司名称、乙方姓名、岗位等已知事实回填到位。</figcaption></figure></div>
+      <div class="file-row"><a class="file-link" href="demo-cases/draft-01-labor-contract/question.md" target="_blank" rel="noopener"><span class="file-ic">Q</span>问题原文（Markdown）</a><a class="file-link doc" href="demo-cases/draft-01-labor-contract/draft-01-labor-contract.docx" download><span class="file-ic">W</span>工作台导出的劳动合同净版（Word）</a></div>
+    </article>
+
+    <article class="case-card" id="draft-02-property-lease">
+      <header class="case-head">
+        <div class="case-titles">
+          <div class="case-no">案例 05</div>
+          <h3>办公场地租赁合同起草</h3>
+          <p class="scene">公司向园区物业承租办公室，生成租赁合同初稿</p>
+        </div>
+        <div class="case-tags"><span class="tag type">合同起草</span><span class="tag new">本轮演示新跑</span></div>
+      </header>
+      <div class="q-bubble">
+        <div class="q-label">用户提问（演示原话）</div>
+        <p>帮我们起草一份办公场地租赁合同：出租方是园区物业公司，承租方是觅径科技有限公司，租一间 120 平米办公室，租期两年，月租金一万二，押二付三。</p>
+      </div>
+      <div class="shot-grid"><figure class="shot"><div class="thumb"><img src="demo-cases/draft-02-property-lease/draft-02-draft-top.png" alt="办公场地租赁合同起草 · 模板起草结果：公司规则自动落入管辖与租金涨幅条款。" loading="lazy"></div><figcaption>模板起草结果：公司规则自动落入管辖与租金涨幅条款。</figcaption></figure><figure class="shot"><div class="thumb"><img src="demo-cases/draft-02-property-lease/draft-02-draft-bottom.png" alt="办公场地租赁合同起草 · 待填写槽位清单与合同文书卡片。" loading="lazy"></div><figcaption>待填写槽位清单与合同文书卡片。</figcaption></figure></div>
+      <div class="file-row"><a class="file-link" href="demo-cases/draft-02-property-lease/question.md" target="_blank" rel="noopener"><span class="file-ic">Q</span>问题原文（Markdown）</a><a class="file-link doc" href="demo-cases/draft-02-property-lease/draft-02-property-lease.docx" download><span class="file-ic">W</span>工作台导出的租赁合同净版（Word）</a></div>
+    </article>
+
+    <article class="case-card" id="draft-03-software-dev">
+      <header class="case-head">
+        <div class="case-titles">
+          <div class="case-no">案例 06</div>
+          <h3>软件委托开发合同起草</h3>
+          <p class="scene">企业委托外部团队开发客户管理系统，生成委托开发合同初稿</p>
+        </div>
+        <div class="case-tags"><span class="tag type">合同起草</span><span class="tag new">本轮演示新跑</span></div>
+      </header>
+      <div class="q-bubble">
+        <div class="q-label">用户提问（演示原话）</div>
+        <p>帮我们起草一份软件委托开发合同：甲方觅径科技有限公司委托乙方开发一套客户管理系统，分两期交付，预付款三成，验收合格后付尾款，源码和知识产权归甲方。</p>
+      </div>
+      <div class="shot-grid"><figure class="shot"><div class="thumb"><img src="demo-cases/draft-03-software-dev/draft-03-draft-top.png" alt="软件委托开发合同起草 · 模板起草结果：分期交付、付款节点、验收与知识产权等商务约定进入合同。" loading="lazy"></div><figcaption>模板起草结果：分期交付、付款节点、验收与知识产权等商务约定进入合同。</figcaption></figure><figure class="shot"><div class="thumb"><img src="demo-cases/draft-03-software-dev/draft-03-draft-bottom.png" alt="软件委托开发合同起草 · 待填写槽位清单与合同文书卡片。" loading="lazy"></div><figcaption>待填写槽位清单与合同文书卡片。</figcaption></figure></div>
+      <div class="file-row"><a class="file-link" href="demo-cases/draft-03-software-dev/question.md" target="_blank" rel="noopener"><span class="file-ic">Q</span>问题原文（Markdown）</a><a class="file-link doc" href="demo-cases/draft-03-software-dev/draft-03-software-dev.docx" download><span class="file-ic">W</span>工作台导出的软件委托开发合同净版（Word）</a></div>
+    </article></div>
+      </div>
+    </section>
+    <section id="consult">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">用工与合同咨询</div>
+          <h2>用工与合同咨询 · 5 个案例</h2>
+          <p>以日常口语提出 HR 与合同实务问题，答复区分已核实依据与待复核部分，引用法条可逐条追溯版本出处。</p>
+        </div>
+        <div class="case-list">
+    <article class="case-card" id="consult-01-double-wage">
+      <header class="case-head">
+        <div class="case-titles">
+          <div class="case-no">案例 07</div>
+          <h3>未签书面劳动合同，二倍工资怎么算</h3>
+          <p class="scene">HR 发现员工入职后一直未签劳动合同，咨询补签后的二倍工资责任</p>
+        </div>
+        <div class="case-tags"><span class="tag type">用工咨询</span><span class="tag reuse">前期验收会话证据 · 本轮复用</span></div>
+      </header>
+      <div class="q-bubble">
+        <div class="q-label">用户提问（演示原话）</div>
+        <p>员工入职两个月了一直没签书面劳动合同，现在补签的话，二倍工资从什么时候开始算？最多赔几个月？</p>
+      </div>
+      <div class="shot-grid"><figure class="shot"><div class="thumb"><img src="demo-cases/consult-01-double-wage/consult-01-answer-top.png" alt="未签书面劳动合同，二倍工资怎么算 · 咨询答复：二倍工资起算时点与月数，已核实依据与未检索部分分开标注。" loading="lazy"></div><figcaption>咨询答复：二倍工资起算时点与月数，已核实依据与未检索部分分开标注。</figcaption></figure><figure class="shot"><div class="thumb"><img src="demo-cases/consult-01-double-wage/consult-01-citation-entry.png" alt="未签书面劳动合同，二倍工资怎么算 · 答复中的法条引用入口，可点击查看条文原文。" loading="lazy"></div><figcaption>答复中的法条引用入口，可点击查看条文原文。</figcaption></figure><figure class="shot"><div class="thumb"><img src="demo-cases/consult-01-double-wage/consult-01-law-version.png" alt="未签书面劳动合同，二倍工资怎么算 · 法条详情弹窗：法律名称、核对日期、条文原文与版本出处可追溯。" loading="lazy"></div><figcaption>法条详情弹窗：法律名称、核对日期、条文原文与版本出处可追溯。</figcaption></figure></div>
+      <div class="file-row"><a class="file-link" href="demo-cases/consult-01-double-wage/question.md" target="_blank" rel="noopener"><span class="file-ic">Q</span>问题原文（Markdown）</a></div>
+    </article>
+
+    <article class="case-card" id="consult-02-disciplinary-dismissal">
+      <header class="case-head">
+        <div class="case-titles">
+          <div class="case-no">案例 08</div>
+          <h3>员工多次违纪，解除合同的风险与材料</h3>
+          <p class="scene">员工多次迟到早退、不服从排班，公司拟以严重违纪为由解除劳动合同</p>
+        </div>
+        <div class="case-tags"><span class="tag type">用工咨询</span><span class="tag new">本轮演示新跑</span></div>
+      </header>
+      <div class="q-bubble">
+        <div class="q-label">用户提问（演示原话）</div>
+        <p>员工多次迟到早退、不服从排班安排，公司规章制度里有对应的违纪条款，想直接解除劳动合同，这么做有什么风险？需要准备哪些材料才站得住？</p>
+      </div>
+      <div class="shot-grid"><figure class="shot"><div class="thumb"><img src="demo-cases/consult-02-disciplinary-dismissal/consult-02-answer-top.png" alt="员工多次违纪，解除合同的风险与材料 · 答复要点：制度依据、违纪举证、解除程序与违法解除后果。" loading="lazy"></div><figcaption>答复要点：制度依据、违纪举证、解除程序与违法解除后果。</figcaption></figure><figure class="shot"><div class="thumb"><img src="demo-cases/consult-02-disciplinary-dismissal/consult-02-answer-bottom.png" alt="员工多次违纪，解除合同的风险与材料 · 可先行准备的材料清单，以及待复核的问题与对应法条。" loading="lazy"></div><figcaption>可先行准备的材料清单，以及待复核的问题与对应法条。</figcaption></figure></div>
+      <div class="file-row"><a class="file-link" href="demo-cases/consult-02-disciplinary-dismissal/question.md" target="_blank" rel="noopener"><span class="file-ic">Q</span>问题原文（Markdown）</a></div>
+    </article>
+
+    <article class="case-card" id="consult-03-noncompete">
+      <header class="case-head">
+        <div class="case-titles">
+          <div class="case-no">案例 09</div>
+          <h3>竞业限制如何约定、不给补偿是否有效</h3>
+          <p class="scene">企业计划与核心技术员工约定离职后竞业限制</p>
+        </div>
+        <div class="case-tags"><span class="tag type">用工咨询</span><span class="tag new">本轮演示新跑</span></div>
+      </header>
+      <div class="q-bubble">
+        <div class="q-label">用户提问（演示原话）</div>
+        <p>我们想跟核心技术员工签竞业限制，离职后两年内不能去同行那里。想问补偿金大概怎么给？不给钱的话竞业限制还有效吗？</p>
+      </div>
+      <div class="shot-grid"><figure class="shot"><div class="thumb"><img src="demo-cases/consult-03-noncompete/consult-03-answer-top.png" alt="竞业限制如何约定、不给补偿是否有效 · 答复要点：适用人员范围、补偿标准与未约定补偿时的计算口径。" loading="lazy"></div><figcaption>答复要点：适用人员范围、补偿标准与未约定补偿时的计算口径。</figcaption></figure><figure class="shot"><div class="thumb"><img src="demo-cases/consult-03-noncompete/consult-03-answer-bottom.png" alt="竞业限制如何约定、不给补偿是否有效 · 补偿效力、期限边界与待复核事项说明。" loading="lazy"></div><figcaption>补偿效力、期限边界与待复核事项说明。</figcaption></figure></div>
+      <div class="file-row"><a class="file-link" href="demo-cases/consult-03-noncompete/question.md" target="_blank" rel="noopener"><span class="file-ic">Q</span>问题原文（Markdown）</a></div>
+    </article>
+
+    <article class="case-card" id="consult-04-limitation-period">
+      <header class="case-head">
+        <div class="case-titles">
+          <div class="case-no">案例 10</div>
+          <h3>拖欠货款接近两年，诉讼时效与证据固定</h3>
+          <p class="scene">企业应收账款被长期拖欠，微信催收为主，咨询诉讼时效与证据处理</p>
+        </div>
+        <div class="case-tags"><span class="tag type">合同咨询</span><span class="tag new">本轮演示新跑</span></div>
+      </header>
+      <div class="q-bubble">
+        <div class="q-label">用户提问（演示原话）</div>
+        <p>客户欠我们一笔货款快两年了一直拖着不还，中间也催过几次但都是微信聊的。这个欠款起诉的时效是多久？我们现在该做什么把证据固定下来？</p>
+      </div>
+      <div class="shot-grid"><figure class="shot"><div class="thumb"><img src="demo-cases/consult-04-limitation-period/consult-04-answer-top.png" alt="拖欠货款接近两年，诉讼时效与证据固定 · 答复要点：三年普通诉讼时效起算，以及微信催收对时效中断的作用。" loading="lazy"></div><figcaption>答复要点：三年普通诉讼时效起算，以及微信催收对时效中断的作用。</figcaption></figure><figure class="shot"><div class="thumb"><img src="demo-cases/consult-04-limitation-period/consult-04-answer-bottom.png" alt="拖欠货款接近两年，诉讼时效与证据固定 · 证据固定建议与待复核事项、对应法条原文。" loading="lazy"></div><figcaption>证据固定建议与待复核事项、对应法条原文。</figcaption></figure></div>
+      <div class="file-row"><a class="file-link" href="demo-cases/consult-04-limitation-period/question.md" target="_blank" rel="noopener"><span class="file-ic">Q</span>问题原文（Markdown）</a></div>
+    </article>
+
+    <article class="case-card" id="consult-05-probation-dismissal">
+      <header class="case-head">
+        <div class="case-titles">
+          <div class="case-no">案例 11</div>
+          <h3>试用期员工达不到要求，辞退条件与赔偿风险</h3>
+          <p class="scene">HR 认为试用期员工不符合岗位要求，咨询能否解除及所需证明</p>
+        </div>
+        <div class="case-tags"><span class="tag type">用工咨询</span><span class="tag new">本轮演示新跑</span></div>
+      </header>
+      <div class="q-bubble">
+        <div class="q-label">用户提问（演示原话）</div>
+        <p>试用期的员工感觉达不到岗位要求，想辞退掉，需要满足什么条件、留什么证明？直接跟他说试用期不合格让他走会不会有赔偿风险？</p>
+      </div>
+      <div class="shot-grid"><figure class="shot"><div class="thumb"><img src="demo-cases/consult-05-probation-dismissal/consult-05-answer-top.png" alt="试用期员工达不到要求，辞退条件与赔偿风险 · 答复要点：试用期解除的条件、录用条件与考核记录要求、违法解除赔偿风险。" loading="lazy"></div><figcaption>答复要点：试用期解除的条件、录用条件与考核记录要求、违法解除赔偿风险。</figcaption></figure><figure class="shot"><div class="thumb"><img src="demo-cases/consult-05-probation-dismissal/consult-05-answer-bottom.png" alt="试用期员工达不到要求，辞退条件与赔偿风险 · 解除前需准备的书面材料与待复核事项。" loading="lazy"></div><figcaption>解除前需准备的书面材料与待复核事项。</figcaption></figure></div>
+      <div class="file-row"><a class="file-link" href="demo-cases/consult-05-probation-dismissal/question.md" target="_blank" rel="noopener"><span class="file-ic">Q</span>问题原文（Markdown）</a></div>
+    </article></div>
+      </div>
+    </section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="disclaimer">
+      <strong>使用与免责说明：</strong>本页截图与导出文件取自测试租户工作台，用于产品能力演示；AI 生成内容仅供参考，不构成法律意见。合同条款、答复结论与待填写槽位须结合完整事实材料，并由专业法务或执业律师复核后再用于实际签署或人事处理。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>小觅法务 · 中小企业 AI 法务助手</div>
+    <div><a href="index.html">返回产品介绍</a></div>
+    <div><a href="https://mjvia.com" target="_blank" rel="noopener">官网 mjvia.com</a></div>
+    <div><a href="https://mjvia.com/contact" target="_blank" rel="noopener">联系我们</a></div>
+  </div>
+  <div class="wrap footer-contact">
+    <div>天津觅径科技有限公司 · 电话 <a href="tel:+8616600058831">166 0005 8831</a> / <a href="tel:+8618622134666">186 2213 4666</a>（工作日 9:00–18:00）· 微信 xmfw0707 · 邮箱 <a href="mailto:support@mjvia.com">support@mjvia.com</a></div>
+    <div>津ICP备2026009754号-2 · 天津觅径科技有限公司</div>
+    <div>本页截图与录屏取自测试租户；能力说明以产品实际页面为准。小觅法务提供日常法务辅助，不是律师事务所，不提供执业法律意见。</div>
+  </div>
+</footer>
+
+</body>
+</html>
