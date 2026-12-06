@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小觅法务 · 问题清单与优化建议</title>
 <meta name="description" content="小觅法务工作台前端问题明细、已记录缺陷、待验证事项与分级优化建议。">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{
@@ -25,10 +24,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offs
 
 .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none;color:var(--ink)}
 .brand-mark{width:27px;height:27px;flex:none}
-.brand .word{font-weight:700;font-size:18px}
-.brand span{color:var(--muted);font-weight:400;font-size:13px;margin-left:2px}
+.brand .word{font-weight:700;font-size:18px;white-space:nowrap}
+.brand span{color:var(--muted);font-weight:400;font-size:13px;margin-left:2px;white-space:nowrap}
 .nav-links{display:flex;gap:22px;font-size:14px;align-items:center}
 .nav-links a{color:var(--sub)}
 .nav-links a:hover{color:var(--brand)}
@@ -91,6 +90,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   .cards{grid-template-columns:1fr}
   .nav-links{display:none}
   .nav-cta-mobile{display:inline-flex}
+  .brand span{display:none}
   .shot-grid{grid-template-columns:1fr}
 }
 </style>
@@ -100,7 +100,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <nav class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="index.html" aria-label="小觅法务首页">
-      <img class="brand-mark" src="icon-192.png" alt="小觅法务标识">
+      <svg class="brand-mark" width="27" height="27" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4.26 2 L20.31 9.89 V30.02 L4.17 38 Z M35.74 11.22 L24.03 17.07 L23.95 30.02 L35.83 38 Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg>
       <span class="word">小觅法务</span><span>问题清单与优化建议</span>
     </a>
     <div class="nav-links">

@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小觅法务 · 中小企业 AI 法务助手</title>
 <meta name="description" content="小觅法务是面向中小企业的 AI 法务助手：梳理合同条款与用工风险，沉淀合同档案、用工档案、规则与模板，法规依据可逐条追溯。">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="小觅法务 · 中小企业 AI 法务助手">
 <meta property="og:description" content="梳理合同条款与用工风险，沉淀合同、用工档案、规则与模板，法规依据可逐条追溯。">
@@ -15,9 +14,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="小觅法务 · 中小企业 AI 法务助手">
 <meta name="twitter:description" content="梳理合同条款与用工风险，沉淀合同、用工档案、规则与模板，法规依据可逐条追溯。">
-<meta property="og:image" content="https://maggotxy.github.io/xiaomi-fawu-docs/og-cover.png">
-<meta property="og:image:alt" content="小觅法务工作台界面">
-<meta name="twitter:image" content="https://maggotxy.github.io/xiaomi-fawu-docs/og-cover.png">
+<meta property="og:image" content="https://mjvia.com/images/og-image.png">
+<meta property="og:image:alt" content="小觅法务 · 企业法务 AI">
+<meta name="twitter:image" content="https://mjvia.com/images/og-image.png">
 <style>
 :root{
   --ink:#16202a; --sub:#4a5664; --muted:#78838f; --line:#e5e9ee;
@@ -37,10 +36,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offs
 /* nav */
 .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none;color:var(--ink)}
 .brand-mark{width:27px;height:27px;flex:none}
-.brand .word{font-weight:700;font-size:18px;letter-spacing:.5px}
-.brand span{color:var(--muted);font-weight:400;font-size:13px;margin-left:2px}
+.brand .word{font-weight:700;font-size:18px;letter-spacing:.5px;white-space:nowrap}
+.brand span{color:var(--muted);font-weight:400;font-size:13px;margin-left:2px;white-space:nowrap}
 .nav-links{display:flex;gap:26px;font-size:14px;align-items:center}
 .nav-links a{color:var(--sub)}
 .nav-links a:hover{color:var(--brand)}
@@ -157,6 +156,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   .hero h1{font-size:29px}
   .nav-links{display:none}
   .nav-cta-mobile{display:inline-flex}
+  .brand span{display:none}
 }
 @media (max-width:560px){
   .cap-grid,.aud-grid{grid-template-columns:1fr}
@@ -168,7 +168,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <nav class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="index.html" aria-label="小觅法务首页">
-      <img class="brand-mark" src="icon-192.png" alt="小觅法务标识">
+      <svg class="brand-mark" width="27" height="27" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4.26 2 L20.31 9.89 V30.02 L4.17 38 Z M35.74 11.22 L24.03 17.07 L23.95 30.02 L35.83 38 Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg>
       <span class="word">小觅法务</span><span>中小企业 AI 法务助手</span>
     </a>
     <div class="nav-links">
@@ -272,7 +272,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
         <div class="icon"><svg viewBox="0 0 24 24"><path d="M7 3h10l4 4v14H7z"/><path d="M17 3v4h4M10 11h6M10 15h6"/></svg></div>
         <h3>合同档案管理</h3>
         <p>合同按档案列表管理，支持关键词检索、基本信息维护、履约节点跟踪和最终版文件留存与导出。</p>
-        <div class="see"><b>页面可见：</b>合同列表、详情信息、履约节点、Word / PDF 导出入口</div>
+        <div class="see"><b>页面可见：</b>合同列表、详情信息、履约节点、正文与修订记录、Word / PDF 导出入口</div>
       </div>
       <div class="cap-card">
         <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3.1-5.5 7-5.5s7 2 7 5.5"/></svg></div>
@@ -319,7 +319,29 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
     <div class="section-head">
       <div class="kicker">SCREENSHOTS</div>
       <h2>界面实拍</h2>
-      <p>以下截图取自实际测试租户的工作台页面，按咨询依据、合同用工档案、规则模板与设置三组排列。</p>
+      <p>以下截图取自实际测试租户的工作台页面：先看合同审查与修订追溯闭环，再按咨询依据、合同用工档案、规则模板与设置分组排列。</p>
+    </div>
+
+    <div class="gallery-group">
+      <h3>合同审查与修订追溯（工作台实拍）</h3>
+      <div class="shot-grid">
+        <div class="shot">
+          <div class="thumb"><img src="审查处理流程.png" alt="合同审查处理流程分阶段展示"></div>
+          <div class="cap"><h4>审查过程分阶段留痕</h4><p>从审查材料、参考公司规则、核对要点、查阅法源、条款审查到撰写修订，各阶段在对话中依次呈现，处理过程可回看。</p></div>
+        </div>
+        <div class="shot">
+          <div class="thumb"><img src="意见追溯与法条引用.png" alt="审查意见定位原文并标注公司规则与引用法条"></div>
+          <div class="cap"><h4>意见挂接原文、规则与法条</h4><p>每条意见标注原文定位与建议改法；页面列出本条参考的公司规则，以及本次引用的民法典条文，点击可查看法源详情。</p></div>
+        </div>
+        <div class="shot">
+          <div class="thumb"><img src="修订稿标记视图.png" alt="修订稿编辑器中的修改痕迹与批注视图"></div>
+          <div class="cap"><h4>修订稿保留修改痕迹与批注</h4><p>进入修订稿视图后，可切换修订稿与修改后合同、按标记逐条定位；新增条款在正文高亮标注，批注和导出记录一并留存。</p></div>
+        </div>
+        <div class="shot">
+          <div class="thumb"><img src="修订前后对照.png" alt="局部修订前后对照与未改动条款保留说明"></div>
+          <div class="cap"><h4>修改前后对照，未改条款保留</h4><p>确认采纳的意见形成修改前与已改为对照；付款、验收、违约责任等未要求改动的条款逐字保留，定稿卡片可查看正文和修订记录。</p></div>
+        </div>
+      </div>
     </div>
 
     <div class="gallery-group">
