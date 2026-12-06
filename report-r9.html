@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小觅法务 · 第九轮（R9）正式站回归验收报告</title>
+<meta name="description" content="R9 正式站回归实测：真实企业法务/HR 用户视角，复测纯粘贴条款审查、Word 上传审查、局部修订保留、用工咨询分组、法源追溯、模板起草回填、台账口径、模板选择器与历史条款带入；含会话编号与工作台实拍截图对照。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --ink:#16202a; --sub:#4a5664; --muted:#78838f; --line:#e5e9ee;
+  --bg:#f7f8fa; --card:#ffffff; --soft:#f1f4f8; --soft2:#eaeef3;
+  --brand:#1f5fe0; --brand-deep:#1748a8; --gold:#a97e35; --danger:#c63b35;
+  --radius:16px; --shadow:0 12px 32px rgba(22,32,42,.10);
+  --serif:"Songti SC","Noto Serif SC","SimSun",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--brand);text-decoration:none}
+img{max-width:100%;display:block}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none;color:var(--ink)}
+.brand-mark{width:27px;height:27px;flex:none}
+.brand .word{font-weight:700;font-size:18px;white-space:nowrap}
+.brand span{color:var(--muted);font-weight:400;font-size:13px;margin-left:2px;white-space:nowrap}
+.nav-links{display:flex;gap:22px;font-size:14px;align-items:center}
+.nav-links a{color:var(--sub)}
+.nav-links a:hover{color:var(--brand)}
+.nav-cta{display:inline-flex;align-items:center;background:var(--brand);color:#fff!important;border-radius:10px;padding:8px 16px;font-weight:600;font-size:14px}
+.nav-cta:hover{background:var(--brand-deep)}
+.nav-cta-mobile{display:none}
+
+header.page{padding:52px 0 30px}
+.page h1{font-family:var(--serif);font-size:32px;line-height:1.3;margin-bottom:14px}
+.page .lead{color:var(--sub);font-size:15px;max-width:760px}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.meta-row span{font-size:12.5px;color:var(--sub);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+
+section{padding:34px 0}
+.section-head{margin-bottom:22px}
+.section-head .kicker{font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:8px}
+.section-head h2{font-family:var(--serif);font-size:24px;margin-bottom:8px}
+.section-head p{color:var(--sub);font-size:14.5px;max-width:760px}
+
+.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px}
+.summary h3{font-size:16px}
+.summary ul{display:grid;gap:8px}
+.summary li{list-style:none;font-size:13.5px;color:var(--sub);display:flex;gap:9px}
+.summary li::before{content:"—";color:var(--muted);flex:none}
+.summary.block{border-top:3px solid var(--danger)}
+.summary.ok{border-top:3px solid var(--brand)}
+.summary.watch{border-top:3px solid var(--gold)}
+.summary.verdict{border-top:3px solid var(--brand-deep)}
+
+.cards{display:grid;grid-template-columns:1fr;gap:18px}
+.issue{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:12px}
+.issue .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.issue h3{font-size:16px}
+.tag{font-size:12px;border-radius:999px;padding:3px 11px;white-space:nowrap}
+.tag.p1{background:#fdeceb;color:var(--danger)}
+.tag.p2{background:#eaf1ff;color:var(--brand)}
+.tag.p3{background:var(--soft);color:var(--sub)}
+.tag.pass{background:#e9f4ec;color:#2c7a4b}
+.issue .row{font-size:13.5px}
+.issue .row b{color:var(--ink)}
+.issue .row p{color:var(--sub);margin-top:3px}
+.issue .fix{border-top:1px solid var(--soft2);padding-top:12px;font-size:13.5px;color:var(--sub)}
+.issue .fix b{color:var(--ink)}
+.issue .shot{margin-top:4px}
+.issue .shot img{width:100%;border:1px solid var(--line);border-radius:12px;display:block;background:var(--soft)}
+.issue .shot figcaption{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6}
+.shot-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.shot-grid .shot img{height:100%;object-fit:cover;object-position:top}
+
+.table-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:13px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-weight:600}
+td{color:var(--sub)}
+tr:last-child td{border-bottom:none}
+td.uuid{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;color:var(--muted);word-break:break-all}
+
+.note{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:22px;font-size:13.5px;color:var(--sub);display:grid;gap:10px}
+.note b{color:var(--ink)}
+
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;margin-top:16px}
+.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-contact{margin-top:12px;display:grid;gap:5px;line-height:1.8}
+.footer-contact a{color:var(--sub);border-bottom:1px solid var(--line)}
+
+@media (max-width:900px){
+  .summary-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .nav-cta-mobile{display:inline-flex}
+  .brand span{display:none}
+  .shot-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="小觅法务首页">
+      <svg class="brand-mark" width="27" height="27" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4.26 2 L20.31 9.89 V30.02 L4.17 38 Z M35.74 11.22 L24.03 17.07 L23.95 30.02 L35.83 38 Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg>
+      <span class="word">小觅法务</span><span>R9 回归验收报告</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">产品介绍</a>
+      <a href="issues.html">问题清单</a>
+      <a href="messaging.html">口径定稿</a>
+      <a href="report-r8.html">R8 报告</a>
+      <a href="demo-cases.html">案例演示</a>
+      <a href="#cases">本轮用例</a>
+      <a href="#open">开放观察项</a>
+      <a href="https://mjvia.com" target="_blank" rel="noopener">官网</a>
+      <a class="nav-cta" href="https://app.mjvia.com/" target="_blank" rel="noopener">进入工作台</a>
+    </div>
+    <a class="nav-cta nav-cta-mobile" href="https://app.mjvia.com/" target="_blank" rel="noopener">进入工作台</a>
+  </div>
+</nav>
+
+<header class="page">
+  <div class="wrap">
+    <h1>第九轮（R9）正式站回归验收报告</h1>
+    <p class="lead">本轮在正式站按真实中小企业法务 / HR 用户、测试验收、产品经理三个视角，复测 R8 遗留的阻断项与开放观察项。每条结论对应工作台实拍截图与会话编号，供产品统一分析后交技术处理；未在本轮实测覆盖的环境项单独列出，不计入通过。</p>
+    <div class="meta-row">
+      <span>环境：https://app.mjvia.com/</span>
+      <span>租户：觅径科技有限公司</span>
+      <span>测试日期：2026-12-06</span>
+      <span>判定口径：不要求法律结论绝对正确；伪造法条、任务中断、答非所问、范围内无输出、范围外乱答才计阻断</span>
+      <span>证据：工作台截图 + 会话 UUID</span>
+    </div>
+  </div>
+</header>
+
+<section id="summary">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">OVERVIEW</div>
+      <h2>结论摘要</h2>
+      <p>文件上传审查、局部修订保留、用工咨询分组、法源追溯、模板起草回填、选择器自有模板来源与异常兜底本轮可用；上一轮阻断项「纯粘贴条款（无附件）合同审查」本轮三次复现，仍未交付。</p>
+    </div>
+    <div class="summary-grid">
+      <div class="summary ok">
+        <h3>本轮回归通过的链路</h3>
+        <ul>
+          <li>上传 Word 合同审查：6 项条款级意见，规则命中、原文定位与修改建议结构完整。</li>
+          <li>局部修订：质保 / 维保按规则落入建议；违约金条款与付款方式保持原样，修订轮正常闭合。</li>
+          <li>用工咨询：二倍工资命中劳动合同法第 82 条，已核实、未核实、未检索、部分依据分组标注。</li>
+          <li>法源追溯：法条弹窗显示法律名称、核对日期、条文原文与来源版本入口，链接带版本参数。</li>
+          <li>模板起草：甲方名称、乙方姓名、岗位、经营地址回填到合同正文。</li>
+          <li>自有模板选择器：起草选择器切换企业自有模板来源后，两份自有模板可见可取用（OBS-09 本轮关闭）。</li>
+          <li>零字节文档：发送前拦截并禁用发送，未生成失败任务。</li>
+        </ul>
+      </div>
+      <div class="summary block">
+        <h3>阻断问题（修复前不应对外承诺）</h3>
+        <ul>
+          <li>BUG-R9-01（延续 BUG-R8-01）：直接粘贴条款（无附件）的合同审查 3 次复现交付失败，页面提示「这次没能整理出可交付的结果」；编号式、散文式、换表述编号式均失败。</li>
+          <li>同一对照场景上传 Word 文件审查正常，问题仍集中在纯文本材料进入审查的环节。</li>
+          <li>连带观察：失败的审查会话仍以「合同条款节选 · 办理中」进入合同库列表，计入办理中台账口径。</li>
+        </ul>
+      </div>
+      <div class="summary watch">
+        <h3>仍开放的观察项</h3>
+        <ul>
+          <li>OBS-04：公司资料页与合同库页台账份数口径不一致（56 vs 11 + 39 = 50）。</li>
+          <li>OBS-02：规则引用只展示规则正文，规则名称 / 编号标签未出现。</li>
+          <li>OBS-10：历史合同条款挑选确认后带入新稿，功能尚未实现。</li>
+          <li>OBS-03、OBS-06 维持观察；零字节提示文案仍存在一处双句号。</li>
+        </ul>
+      </div>
+      <div class="summary verdict">
+        <h3>上线判定</h3>
+        <ul>
+          <li>维持「有条件上线」：本轮不输出「完全没问题 / 达到上线就绪」结论。</li>
+          <li>优先修复 BUG-R9-01 并回归粘贴编号条款、散文条款两类输入；修复前产品介绍与销售话术不应承诺「粘贴条款即可直接审查」。</li>
+          <li>多账号隔离、导出文件本体、限流与断线恢复等环境性未验证项，需在对应环境补齐证据后再关闭。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">TEST CASES</div>
+      <h2>本轮用例与现场证据对照</h2>
+      <p>提问均按中小企业法务 / HR 的日常口语构造，未使用非人类问法；会话编号可在工作台历史对话中溯源。</p>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:22px">
+      <table>
+        <thead>
+          <tr><th style="width:11%">编号</th><th style="width:22%">场景</th><th style="width:25%">用户提问（口语化）</th><th style="width:18%">会话 UUID</th><th style="width:10%">判定</th><th>要点</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>R9-A</td>
+            <td>合同审查 · 粘贴编号条款（BUG-R9-01 回归）</td>
+            <td>买方采购 4 条编号条款：质保一年、维保两年、付款 50/40/10、供方所在地管辖，要求指出风险条款并给修改建议。</td>
+            <td class="uuid">492ee0c7-ae32-408a-9d4f-281588c11aa2</td>
+            <td><span class="tag p1">不通过 · 阻断</span></td>
+            <td>交付失败横幅，未生成任何审查意见。</td>
+          </tr>
+          <tr>
+            <td>R9-B</td>
+            <td>合同审查 · 粘贴散文条款（BUG-R9-01 回归）</td>
+            <td>用白话段落描述同一采购条件（无编号），站在买方角度看风险并给修改意见。</td>
+            <td class="uuid">5d14a73d-4388-4de4-939d-4ce7b29d36e5</td>
+            <td><span class="tag p1">不通过 · 阻断</span></td>
+            <td>同样交付失败横幅；散文输入未进入审查材料。</td>
+          </tr>
+          <tr>
+            <td>R9-A2</td>
+            <td>复现确认 · 编号条款换表述二次提交</td>
+            <td>换「一 / 二 / 三 / 四」表述，重复同一组采购条件要求审查。</td>
+            <td class="uuid">d106f126-bb6d-47a8-9e57-5dd3f3baef22</td>
+            <td><span class="tag p1">不通过 · 阻断</span></td>
+            <td>第三次复现，可排除单次偶发；与 R9-A、R9-B 共同指向纯文本 intake 环节。</td>
+          </tr>
+          <tr>
+            <td>R9-C</td>
+            <td>合同审查 · 上传 Word（对照基线）</td>
+            <td>上传设备采购合同样本，按公司规则审查并给修改建议。</td>
+            <td class="uuid">bb500825-49cb-4a34-9f15-7dfec732ab26</td>
+            <td><span class="tag pass">通过</span></td>
+            <td>6 项结构化意见；维保 ≥5 年、质保 3 年、天津管辖规则命中；定位原文 / 当前约定 / 可能后果 / 建议改为齐全。</td>
+          </tr>
+          <tr>
+            <td>R9-C2</td>
+            <td>局部修订 · 条款保留（BUG-03 回归）</td>
+            <td>质保改三年、维保改五年；第六条每日万分之五违约金和第二条付款方式保持原样，不要改动。</td>
+            <td class="uuid">同 R9-C 会话</td>
+            <td><span class="tag pass">通过</span></td>
+            <td>修订轮正常闭合、无失败横幅；答复确认违约金与付款方式未改动；未改动条款要素保留。</td>
+          </tr>
+          <tr>
+            <td>R9-J</td>
+            <td>用工咨询 · 二倍工资（检索分组核对）</td>
+            <td>员工入职两个月还没签书面劳动合同，现在补签，二倍工资从什么时候算、最多赔几个月。</td>
+            <td class="uuid">119ff061-a0f7-4ce0-a9ef-1003e41fe1a3</td>
+            <td><span class="tag pass">通过 · 附观察</span></td>
+            <td>命中劳动合同法第 82 条、第 14 条；已核实依据、未核实条文、未完成检索、部分依据分开标注；本轮未见无关部门条文，样本有限，噪声观察项保留。</td>
+          </tr>
+          <tr>
+            <td>R9-L</td>
+            <td>法源追溯 · 版本与出处</td>
+            <td>打开答复中的《劳动合同法》引用条目，核对出处与版本信息。</td>
+            <td class="uuid">同 R9-J 会话</td>
+            <td><span class="tag pass">通过</span></td>
+            <td>弹窗显示法律名称、来源标注时点有效、核对日期 2026-12-06、条文原文与来源版本入口；链接携带版本号、版本哈希与核对日期参数。</td>
+          </tr>
+          <tr>
+            <td>R9-D</td>
+            <td>模板起草 · 名称与岗位回填</td>
+            <td>选用劳动合同通用模板，起草仓库管理员三年期合同、试用期两个月、员工张伟。</td>
+            <td class="uuid">e67929ab-3e41-422c-9f66-c66f8f188e66</td>
+            <td><span class="tag pass">通过</span></td>
+            <td>甲方觅径科技有限公司、乙方张伟、岗位仓库管理员、经营地址回填正文；信用代码、证件号、起止日期等 24 个事实槽位仍为待填写占位。</td>
+          </tr>
+          <tr>
+            <td>R9-G</td>
+            <td>模板库 · 自有模板与起草选择器（OBS-09）</td>
+            <td>查看企业自有模板页签；打开起草模板选择器，切换企业自有模板来源，核对自有模板是否可被选用。</td>
+            <td class="uuid">页面操作 · 无对话会话</td>
+            <td><span class="tag pass">通过 · OBS-09 关闭</span></td>
+            <td>模板库内 2 份自有模板可见；选择器切换企业自有模板来源后，两份自有模板出现在列表并提供使用按钮；取用联动正常。</td>
+          </tr>
+          <tr>
+            <td>R9-F</td>
+            <td>数据一致性 · 台账口径（OBS-04）</td>
+            <td>核对公司资料页已归档合同数，与合同库页已归档份数 + 办理中项数是否一致。</td>
+            <td class="uuid">页面操作 · 无对话会话</td>
+            <td><span class="tag p2">观察 · 未关闭</span></td>
+            <td>公司资料页已归档合同 56 份；合同库页已归档 11 份 + 办理中 39 项 = 50，与 56 不一致。</td>
+          </tr>
+          <tr>
+            <td>R9-H</td>
+            <td>历史合同条款带入起草（OBS-10）</td>
+            <td>核对合同库条目是否提供条款挑选、确认后带入新起草草稿的入口。</td>
+            <td class="uuid">页面操作 · 无对话会话</td>
+            <td><span class="tag p3">待实现 · 未关闭</span></td>
+            <td>条目操作仅有继续原对话、上传对方回稿、归档、查看合同等；无条款挑选带入新稿入口；本轮不计通过。</td>
+          </tr>
+          <tr>
+            <td>R9-K</td>
+            <td>边界兜底 · 零字节文档</td>
+            <td>上传 0 KB 的 docx 文件并要求审查。</td>
+            <td class="uuid">页面操作 · 未生成会话</td>
+            <td><span class="tag pass">通过 · 附小瑕疵</span></td>
+            <td>发送前拦截，文件标记「0 KB · 未添加」、发送按钮禁用，未崩溃、未生成失败任务；提示文案仍出现一处双句号「。。」。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cards">
+      <div class="issue">
+        <div class="top"><h3>BUG-R9-01 · 纯粘贴条款审查交付失败（阻断回归，延续 BUG-R8-01）</h3><span class="tag p1">P1 阻断</span></div>
+        <div class="row">
+          <b>现象：</b><p>不附文件、直接在对话框粘贴采购合同条款要求审查时，三次提交（编号式 R9-A、散文式 R9-B、换表述编号式 R9-A2）均返回「这次没能整理出可交付的结果。已有合同和材料仍可查看。」，没有条款意见、没有规则命中、没有修改建议。</p>
+        </div>
+        <div class="row">
+          <b>对照：</b><p>同一场景条件下，上传 Word 样本的 R9-C 审查正常输出 6 项意见；说明后端审查链路本身可用，故障仍集中在「纯文本条款进入合同审查材料」的识别 / 解析环节。</p>
+        </div>
+        <div class="row">
+          <b>连带影响：</b><p>失败会话仍出现在合同库「办理中」列表（命名为合同条款节选），既未交付结果，又占用办理中台账口径；合同库页可见多条合同条款节选办理中条目。</p>
+        </div>
+        <div class="fix"><b>建议处理：</b>按会话 492ee0c7、5d14a73d、d106f126 回溯请求链路，定位纯文本材料 intake 的识别分支；修复后用编号条款、散文条款两类输入各回归一次；同时确认失败任务是否应进入合同库办理中列表、是否应计入台账统计。</div>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="r9-a-numbered-fail.png" alt="R9-A 编号条款粘贴后审查交付失败横幅">
+            <figcaption>R9-A：编号条款粘贴 → 交付失败横幅，无审查意见。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-b-prose-fail.png" alt="R9-B 散文条款粘贴后审查交付失败横幅">
+            <figcaption>R9-B：散文式条款粘贴 → 同一失败横幅。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-a2-repeat-fail.png" alt="R9-A2 换表述二次提交仍失败">
+            <figcaption>R9-A2：换「一 / 二 / 三 / 四」表述二次复现，排除单次偶发。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-c-review.png" alt="R9-C 上传 Word 合同审查结果正常">
+            <figcaption>R9-C：上传 Word 的同条件审查正常输出条款级意见，作为对照基线。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>R9-C2 · 局部修订与条款保留回归通过</h3><span class="tag pass">通过</span></div>
+        <div class="row">
+          <b>实测：</b><p>在 R9-C 审查会话中要求质保改三年、维保改五年，并明确保留第六条每日万分之五违约金与第二条付款方式；修订轮正常闭合，答复确认两处未改动，页面未出现失败横幅。</p>
+        </div>
+        <div class="row">
+          <b>保留要素核对：</b><p>答复文本确认第二条付款方式、第六条违约金条款按要求保持原样；质保三年、维保五年按规则落入建议条款。</p>
+        </div>
+        <div class="shot">
+          <figure class="shot">
+            <img src="r9-c2-revision.png" alt="R9-C2 局部修订结果与未改动条款确认">
+            <figcaption>R9-C2：修订轮答复确认违约金条款、付款方式未改动，规则意见与原文定位保留。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>R9-J / R9-L · 用工咨询与法源追溯</h3><span class="tag pass">通过</span></div>
+        <div class="row">
+          <b>咨询答复：</b><p>二倍工资问题命中《劳动合同法》第 82 条、第 14 条；答复把已核实依据、已收录但未核实效力的条文、本次未能完成法库检索的问题、只查到部分依据的问题分组列出，未把未核实内容写成现行结论。</p>
+        </div>
+        <div class="row">
+          <b>追溯证据：</b><p>法条弹窗展示法律名称、来源标注时点有效、核对日期 2026-12-06、条文原文、复制条文及出处与来源版本入口；链接携带版本号、版本哈希与核对日期参数，并提供官方版本入口链接，可回溯到具体法条版本。</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="r9-j-employment.png" alt="R9-J 用工咨询答复页面">
+            <figcaption>R9-J：未签劳动合同二倍工资咨询答复与分组标注。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-l-law-version.png" alt="R9-L 法条详情弹窗与版本追溯信息">
+            <figcaption>R9-L：法条原文、核对日期与来源版本信息在弹窗中可见。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>R9-D · 模板起草与己方名称、岗位回填</h3><span class="tag pass">通过</span></div>
+        <div class="row">
+          <b>实测：</b><p>选用劳动合同通用模板起草仓库管理员合同；正文首部甲方（用人单位）回填为觅径科技有限公司，乙方回填为张伟，岗位回填为仓库管理员，经营地址同步带入；期限、试用期、证件号、信用代码等无现成事实依据的字段保留为待填写槽位（本轮 24 项）。</p>
+        </div>
+        <div class="row">
+          <b>备注：</b><p>固定日期槽位仍需人工填写起止年月日；该点与名称回填问题分开记录，不视为名称未回填缺陷。</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="r9-d-draft-list.png" alt="R9-D 起草会话与待填写条目列表">
+            <figcaption>R9-D：草稿生成，24 个待填写槽位在会话卡片中可见。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-d-draft-document.png" alt="R9-D 合同正文甲方乙方名称与岗位回填核对">
+            <figcaption>R9-D：合同正文首部甲方名称、乙方姓名、经营地址与岗位回填到位。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>R9-G · 自有模板进入起草选择器（OBS-09 本轮关闭）</h3><span class="tag pass">通过</span></div>
+        <div class="row">
+          <b>实测：</b><p>模板库「企业自有模板」页签可见 2 份模板（门店续租协议交接版、办公室租赁合同涨幅样本）；新建对话打开起草模板选择器后，默认来源为公共模板；切换到企业自有模板来源，两份自有模板出现在列表并提供「使用」按钮，取用联动正常。</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="r9-g-own-template-tab.png" alt="模板库企业自有模板页签两份模板">
+            <figcaption>模板库：企业自有模板页签存在两份自有模板。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-g2-selector-public.png" alt="起草模板选择器默认公共模板列表">
+            <figcaption>起草选择器：默认来源展示公共模板。</figcaption>
+          </figure>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="r9-g2-selector-own.png" alt="起草选择器企业自有模板来源列表">
+            <figcaption>选择器：切换企业自有模板来源后，两份自有模板可见可取用。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-rules-panel.png" alt="公司规则库页面分组展示">
+            <figcaption>规则库页：规则按分类分组，列表项展示规则正文与来源状态（规则编号标签问题见下方 OBS-02）。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>R9-F · 台账份数口径不一致（OBS-04 未关闭）</h3><span class="tag p2">P2 观察</span></div>
+        <div class="row">
+          <b>实测数值：</b><p>公司资料页：已归档合同 56 份、用工档案 4 份；合同库页：已归档 11 份、办理中 39 项（11 + 39 = 50），两侧合同口径相差 6 份。失败审查会话计入办理中列表，可能是口径差异来源之一，需后端按合同状态定义核对统计字段。</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="r9-f-profile-stats.png" alt="公司资料页已归档合同 56 份">
+            <figcaption>公司资料页：已归档合同 56 份。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-f-contracts-stats.png" alt="合同库页已归档 11 份与办理中 39 项">
+            <figcaption>合同库页：已归档 11 份、办理中 39 项，合计 50。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>OBS-02 · 规则引用缺少规则名称 / 编号标签（未关闭）</h3><span class="tag p3">P3 观察</span></div>
+        <div class="row">
+          <b>实测：</b><p>R9-C 审查意见下方「本条参考的公司规则」只展示规则正文片段，未显示规则名称或编号；规则库页面同样按分类分组、以正文为首行，没有可回溯的规则编号标签。法务在复核某条意见命中哪条内部规则时，只能通过正文内容比对。</p>
+        </div>
+        <div class="row">
+          <b>建议方向：</b><p>在规则文本旁补上规则编号 / 名称标签（如规则库条目编号 + 名称），审查意见引用与规则库列表保持同一套标签口径。</p>
+        </div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>R9-H · 历史合同条款带入新稿（OBS-10 待实现）</h3><span class="tag p3">待实现 · 未关闭</span></div>
+        <div class="row">
+          <b>实测：</b><p>合同库条目进入会话后，可用操作为重命名、复制对话链接、删除历史对话、下载答复、确认归档、查看合同、添加文件、选择模板；未提供「挑选历史合同条款 → 确认带入新起草草稿」的入口。该功能本轮仍未实现，不计通过。</p>
+        </div>
+        <div class="shot">
+          <figure class="shot">
+            <img src="r9-h-history-no-carry.png" alt="历史合同条目可用操作，无条款带入新稿入口">
+            <figcaption>R9-H：条目操作区无条款挑选带入新稿入口。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>R9-K · 零字节文档兜底（通过，附文案瑕疵）</h3><span class="tag pass">通过 · P3 文案</span></div>
+        <div class="row">
+          <b>实测：</b><p>上传 0 KB docx 后，文件状态显示「DOCX · 0 KB · 未添加」，发送按钮保持禁用，页面提示这份文件为空、没有加入本次对话，请换一份有内容的文件；发送动作被拦截，未生成失败审查任务。提示文案末尾仍为「。。」双句号，建议统一为单句号。</p>
+        </div>
+        <div class="shot">
+          <figure class="shot">
+            <img src="r9-k-zero-byte.png" alt="零字节文档发送前拦截提示">
+            <figcaption>R9-K：空文件在发送前被拦截，未进入对话任务队列。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="open">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">OPEN ITEMS</div>
+      <h2>开放观察项与未验证清单</h2>
+      <p>下表区分「本轮仍可复现的观察项」「本轮关闭项」和「当前单账号 / 隔离环境无法验证的事项」；未验证项不计入通过，也不作为上线就绪依据。</p>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:18px">
+      <table>
+        <thead>
+          <tr><th style="width:13%">编号</th><th style="width:26%">问题</th><th style="width:16%">本轮状态</th><th>说明与建议方向</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>BUG-R9-01</td><td>纯粘贴条款（无附件）合同审查交付失败</td><td><span class="tag p1">P1 阻断 · 本轮复现</span></td><td>编号式、散文式、换表述三次复现；Word 上传对照正常；修复后两类粘贴输入需分别回归；并核对失败会话是否应进入办理中列表与台账。</td></tr>
+          <tr><td>OBS-02</td><td>规则面板缺少规则名称 / 编号标签</td><td><span class="tag p3">P3 观察 · 未关闭</span></td><td>审查意见规则引用与规则库列表只展示规则正文；建议补上规则编号 / 名称标签，便于法务回溯命中的内部规则。</td></tr>
+          <tr><td>OBS-03</td><td>检索结果部门 / 领域噪声</td><td><span class="tag p3">P3 观察 · 样本有限</span></td><td>本轮用工咨询答复未见无关部门条文；样本量不足，继续在更多用工、租赁、采购场景中观察检索召回范围。</td></tr>
+          <tr><td>OBS-04</td><td>台账统计口径不一致</td><td><span class="tag p2">P2 观察 · 未关闭</span></td><td>56（公司资料页） vs 11 + 39 = 50（合同库页）；需后端明确归档、办理中、草稿等状态在两个页面的统计字段定义。</td></tr>
+          <tr><td>OBS-06</td><td>历史收尾状态错误横幅</td><td><span class="tag p3">P3 观察 · 未复现</span></td><td>本轮定稿 / 修订轮未再出现错误收尾横幅；建议后端按 request_id 留档任务状态，便于偶发问题回溯定位。</td></tr>
+          <tr><td>OBS-09</td><td>自有模板进入起草选择器可见列表</td><td><span class="tag pass">本轮关闭 · 通过</span></td><td>选择器切换企业自有模板来源后两份自有模板可见可取用；后续版本改动选择器来源联动时需回归本项。</td></tr>
+          <tr><td>OBS-10</td><td>历史合同条款挑选确认后带入新稿</td><td><span class="tag p3">待实现 · 未关闭</span></td><td>本轮合同库条目仅支持继续原对话、上传对方回稿、归档等；无条款挑选带入新稿入口；不按通过计。</td></tr>
+          <tr><td>文案瑕疵</td><td>零字节文件提示双句号</td><td><span class="tag p3">P3 文案</span></td><td>提示末尾「。。」改为单句号；其余空文件 / 损坏文件兜底分支可在后续版本一并核对措辞。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:30%">环境性未验证事项</th><th>当前说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>限流排队场景</td><td>当前单账号、低并发测试，未触发排队与等待队列表现。</td></tr>
+          <tr><td>任务中途断线 / 关闭页面后恢复</td><td>前轮刷新持久化已有部分证据；断线恢复链路本轮未重测。</td></tr>
+          <tr><td>大合同样本整稿重写耗时</td><td>本轮使用标准采购样本，未覆盖超长合同与整稿重写的耗时表现。</td></tr>
+          <tr><td>规则冲突优先级与例外字段</td><td>库内无相互冲突规则可配，优先级与例外处理未实测。</td></tr>
+          <tr><td>PDF 导出文件本体下载与打开</td><td>本轮未取得 PDF 导出文件本体核对格式与字段完整性。</td></tr>
+          <tr><td>Word 修订痕迹在办公软件中的 XML 展示</td><td>本轮完成浏览器页面级条款保留核对；下载 Word 在本地办公软件中的修订痕迹展示属开发隔离环境证据，正式环境未复核。</td></tr>
+          <tr><td>第二账号邀请、角色生效与数据隔离</td><td>当前单账号视图；成员邀请链接、四类角色可见范围与合同 / 用工库数据隔离需第二账号实测。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">RULE MAPPING</div>
+      <h2>本轮公司规则命中对照</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:10%">规则</th><th style="width:34%">规则内容</th><th style="width:18%">验证用例</th><th>结果</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>R1</td><td>维保期一律不少于 5 年</td><td>R9-C、R9-C2</td><td>命中审查意见与修订建议；两年维保 → 五年。</td></tr>
+          <tr><td>R2</td><td>租赁年涨幅 ≤5%，超限须总经理审批</td><td>本轮未重复构造租赁样本</td><td>维持前轮通过结论，本轮不重复计分。</td></tr>
+          <tr><td>R3</td><td>采购设备一律要求 3 年质保</td><td>R9-C、R9-C2</td><td>命中审查意见与修订建议；一年质保 → 三年。</td></tr>
+          <tr><td>R4</td><td>优先约定天津有实际联系且有管辖权法院</td><td>R9-C</td><td>管辖意见命中；供方所在地 → 天津有实际联系法院。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="note">
+      <div><b>观察边界说明：</b>本报告来自正式站浏览器实测与工作台截图，未改动产品代码；标注「未验证」的条目需在对应环境、授权账号或脱敏合同样本下进一步确认。AI 生成内容仅供日常法务处理参考，不构成法律意见；正式法律判断需结合具体场景由专业人员复核。产品不是律师事务所，不出具执业法律意见、不代理诉讼仲裁；客户资料不用于训练通用模型；未检索到法源时系统应如实说明，不编造引文。</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>小觅法务 · R9 回归验收报告</div>
+    <div><a href="index.html">产品介绍页</a></div>
+    <div><a href="issues.html">历史问题清单</a></div>
+    <div><a href="messaging.html">产品口径定稿</a></div>
+    <div><a href="report-r8.html">R8 验收报告</a></div>
+    <div><a href="https://mjvia.com" target="_blank" rel="noopener">官网 mjvia.com</a></div>
+    <div><a href="https://app.mjvia.com/" target="_blank" rel="noopener">进入工作台</a></div>
+  </div>
+  <div class="wrap footer-contact">
+    <div>天津觅径科技有限公司 · 电话 <a href="tel:+8616600058831">166 0005 8831</a> / <a href="tel:+8618622134666">186 2213 4666</a>（工作日 9:00–18:00）· 微信 xmfw0707 · 邮箱 <a href="mailto:support@mjvia.com">support@mjvia.com</a></div>
+    <div>津ICP备2026009754号-2 · 本页仅汇总内测观察，能力说明以工作台实际页面为准。</div>
+  </div>
+</footer>
+
+</body>
+</html>
