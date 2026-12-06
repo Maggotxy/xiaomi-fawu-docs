@@ -119,6 +119,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       <a href="report-r8.html">R8 报告</a>
       <a href="demo-cases.html">案例演示</a>
       <a href="#cases">本轮用例</a>
+      <a href="#smoke">链路冒烟</a>
       <a href="#open">开放观察项</a>
       <a href="https://mjvia.com" target="_blank" rel="noopener">官网</a>
       <a class="nav-cta" href="https://app.mjvia.com/" target="_blank" rel="noopener">进入工作台</a>
@@ -134,7 +135,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
     <div class="meta-row">
       <span>环境：https://app.mjvia.com/</span>
       <span>租户：觅径科技有限公司</span>
-      <span>测试日期：2026-12-06</span>
+      <span>测试日期：2026-12-06 会话复测；2026-12-07 非对话链路冒烟</span>
       <span>判定口径：不要求法律结论绝对正确；伪造法条、任务中断、答非所问、范围内无输出、范围外乱答才计阻断</span>
       <span>证据：工作台截图 + 会话 UUID</span>
     </div>
@@ -159,6 +160,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
           <li>模板起草：甲方名称、乙方姓名、岗位、经营地址回填到合同正文。</li>
           <li>自有模板选择器：起草选择器切换企业自有模板来源后，两份自有模板可见可取用（OBS-09 本轮关闭）。</li>
           <li>零字节文档：发送前拦截并禁用发送，未生成失败任务。</li>
+          <li>非对话链路冒烟：首页与会话列表、合同库 / 用工库列表搜索与详情、规则库、模板库双页签、个人中心统计、账号安全、履约日历均可正常打开；5 份导出 Word 与台账 CSV 本体校验有效、关键字段在位。</li>
         </ul>
       </div>
       <div class="summary block">
@@ -172,10 +174,10 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       <div class="summary watch">
         <h3>仍开放的观察项</h3>
         <ul>
-          <li>OBS-04：公司资料页与合同库页台账份数口径不一致（56 vs 11 + 39 = 50）。</li>
-          <li>OBS-02：规则引用只展示规则正文，规则名称 / 编号标签未出现。</li>
-          <li>OBS-10：历史合同条款挑选确认后带入新稿，功能尚未实现。</li>
-          <li>OBS-03、OBS-06 维持观察；零字节提示文案仍存在一处双句号。</li>
+          <li>OBS-04：归档数两侧已对齐（56 = 56）；办理中会话大量为未交付 / 草稿任务，状态口径与清理策略仍需后端确认。</li>
+          <li>OBS-02：规则引用只展示规则正文与哈希标识，规则可读名称 / 编号标签未出现。</li>
+          <li>OBS-10：条款挑选带入新稿已在归档合同详情页实现并跑通；入口覆盖面遗留低优先级观察（对话历史侧栏与办理中会话无入口）。</li>
+          <li>OBS-03、OBS-06 维持观察；零字节提示文案仍存在一处双句号；冒烟发现 1 项偶发资源加载中断观察（R9-S-02）。</li>
         </ul>
       </div>
       <div class="summary verdict">
@@ -183,7 +185,7 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
         <ul>
           <li>维持「有条件上线」：本轮不输出「完全没问题 / 达到上线就绪」结论。</li>
           <li>优先修复 BUG-R9-01 并回归粘贴编号条款、散文条款两类输入；修复前产品介绍与销售话术不应承诺「粘贴条款即可直接审查」。</li>
-          <li>多账号隔离、导出文件本体、限流与断线恢复等环境性未验证项，需在对应环境补齐证据后再关闭。</li>
+          <li>多账号隔离、PDF 导出本体、限流与断线恢复等环境性未验证项，需在对应环境补齐证据后再关闭；本轮已校验 Word 与台账 CSV 导出本体。</li>
         </ul>
       </div>
     </div>
@@ -279,18 +281,18 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
           <tr>
             <td>R9-F</td>
             <td>数据一致性 · 台账口径（OBS-04）</td>
-            <td>核对公司资料页已归档合同数，与合同库页已归档份数 + 办理中项数是否一致。</td>
+            <td>核对公司资料页已归档合同数，与合同库页归档 / 办理中统计是否一致。</td>
             <td class="uuid">页面操作 · 无对话会话</td>
-            <td><span class="tag p2">观察 · 未关闭</span></td>
-            <td>公司资料页已归档合同 56 份；合同库页已归档 11 份 + 办理中 39 项 = 50，与 56 不一致。</td>
+            <td><span class="tag p2">观察 · 未关闭（口径收窄）</span></td>
+            <td>06-06 首轮实测：资料页归档 56；合同库归档 11 + 办理中 39 = 50。06-07 冒烟复测：两侧归档数均为 56（已对齐），合同库办理中 114 项；未交付 / 草稿会话计入办理中的状态定义与清理策略需后端确认。</td>
           </tr>
           <tr>
             <td>R9-H</td>
             <td>历史合同条款带入起草（OBS-10）</td>
-            <td>核对合同库条目是否提供条款挑选、确认后带入新起草草稿的入口。</td>
-            <td class="uuid">页面操作 · 无对话会话</td>
-            <td><span class="tag p3">待实现 · 未关闭</span></td>
-            <td>条目操作仅有继续原对话、上传对方回稿、归档、查看合同等；无条款挑选带入新稿入口；本轮不计通过。</td>
+            <td>从已归档合同详情勾选条款、填写草稿名、确认创建新草稿，核对所选条款是否进入新稿正文。</td>
+            <td class="uuid">c20d7bea-905c-4184-a897-a4fbced77dc2</td>
+            <td><span class="tag pass">通过 · 附入口覆盖面观察</span></td>
+            <td>归档合同详情页「挑选条款带入新草稿」弹窗可勾选条款、确认创建；所选第一条房屋基本情况条款已进入新草稿正文。遗留观察：入口不在对话历史侧栏与办理中会话操作区（见 R9-S-01）。</td>
           </tr>
           <tr>
             <td>R9-K</td>
@@ -438,19 +440,19 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
           <b>预期行为：</b><p>两个页面对同一批合同的状态统计口径一致，归档、办理中等状态字段定义打通后数值可对账，不存在无解释的份数差。</p>
         </div>
         <div class="row">
-          <b>实际表现：</b><p>公司资料页：已归档合同 56 份、用工档案 4 份；合同库页：已归档 11 份、办理中 39 项（11 + 39 = 50），两侧合同口径相差 6 份。失败审查会话计入办理中列表，可能是口径差异来源之一，需后端按合同状态定义核对统计字段。</p>
+          <b>实际表现：</b><p>首轮（12-06）实测：公司资料页已归档合同 56 份、用工档案 4 份；合同库页已归档 11 份 + 办理中 39 项 = 50，归档侧相差 6 份。冒烟复测（12-07）：公司资料页归档仍为 56 份，合同库顶部「全库」已归档 56 份、办理中 114 项，两侧归档数已对齐；未交付的失败审查会话、各类草稿会话仍计入办理中列表，办理中状态的字段定义、生命周期与清理策略需后端明确。</p>
         </div>
         <div class="row">
-          <b>截图证据：</b><p>r9-f-profile-stats.png（公司资料页已归档 56 份）、r9-f-contracts-stats.png（合同库页已归档 11 份、办理中 39 项）。</p>
+          <b>截图证据：</b><p>r9-f-profile-stats.png（06-06 资料页归档 56 份）、r9-f-contracts-stats.png（06-06 合同库首轮统计）、r9-s-profile-stats.png（06-07 复测资料页）、r9-s-contracts-list.png（06-07 合同库全库统计：归档 56、办理中 114）。</p>
         </div>
         <div class="shot-grid">
           <figure class="shot">
-            <img src="r9-f-profile-stats.png" alt="公司资料页已归档合同 56 份">
-            <figcaption>公司资料页：已归档合同 56 份。</figcaption>
+            <img src="r9-s-profile-stats.png" alt="复测公司资料页归档合同 56 份与用工档案 4 份">
+            <figcaption>06-07 资料页：已归档合同 56 份、用工档案 4 份。</figcaption>
           </figure>
           <figure class="shot">
-            <img src="r9-f-contracts-stats.png" alt="合同库页已归档 11 份与办理中 39 项">
-            <figcaption>合同库页：已归档 11 份、办理中 39 项，合计 50。</figcaption>
+            <img src="r9-s-contracts-list.png" alt="复测合同库全库统计归档 56 办理中 114">
+            <figcaption>06-07 合同库：全库已归档 56 份、办理中 114 项。</figcaption>
           </figure>
         </div>
       </div>
@@ -476,26 +478,30 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       </div>
 
       <div class="issue">
-        <div class="top"><h3>OBS-10 · 历史合同条款带入新稿（R9-H，待实现 · 未关闭）</h3><span class="tag p3">待实现 · 未关闭</span></div>
+        <div class="top"><h3>OBS-10 · 历史合同条款带入新稿（R9-H，功能跑通 · 附入口覆盖面观察 R9-S-01）</h3><span class="tag pass">通过 · P3 遗留观察</span></div>
         <div class="row">
-          <b>功能模块：</b><p>合同库 · 历史合同条款复用（挑选条款带入新起草草稿）。</p>
+          <b>功能模块：</b><p>合同库 · 已归档合同详情 → 条款挑选弹窗 → 新建起草草稿并带入所选条款。</p>
         </div>
         <div class="row">
-          <b>复现步骤：</b><p>① 打开合同库任一已有合同条目进入会话；② 逐条检查会话内与条目上的可用操作按钮；③ 查找是否存在条款勾选 / 挑选、确认后带入新起草草稿的入口。</p>
+          <b>复现步骤：</b><p>① 合同库打开一份已归档合同详情；② 点击「挑选条款带入新草稿」；③ 在弹窗勾选一条历史条款、填写新草稿名称；④ 确认创建新草稿；⑤ 打开新草稿工作区，核对所选条款正文是否进入新稿。</p>
         </div>
         <div class="row">
-          <b>预期行为：</b><p>用户可从历史合同中挑选需要沿用的条款，确认后带入一份新的起草草稿继续编辑，无需手动复制粘贴。</p>
+          <b>预期行为：</b><p>用户可从历史合同中挑选需要沿用的条款，确认后带入一份新的起草草稿继续编辑，无需手动复制粘贴；草稿名称与所选条款正确落位。</p>
         </div>
         <div class="row">
-          <b>实际表现：</b><p>可用操作仅为重命名、复制对话链接、删除历史对话、下载答复、确认归档、查看合同、添加文件、选择模板；未提供「挑选历史合同条款 → 确认带入新起草草稿」的入口。该功能本轮仍未实现，不计通过。</p>
+          <b>实际表现：</b><p>弹窗列出历史合同各条款供勾选；勾选后确认按钮显示「确认创建新草稿（1 条）」并可提交；新会话 c20d7bea-905c-4184-a897-a4fbced77dc2 创建成功，工作区正文带入所选「第一条 房屋基本情况 · 沿河路门店」条款，待填写槽位保留。遗留观察：该入口仅出现在已归档合同详情页；对话历史侧栏与办理中会话操作区没有对应入口（详见 R9-S-01）。</p>
         </div>
         <div class="row">
-          <b>截图证据：</b><p>r9-h-history-no-carry.png（条目操作区，无条款带入新稿入口）。</p>
+          <b>截图证据：</b><p>r9-s-carry-modal.png（条款勾选弹窗与草稿名称输入）、r9-s-carry-result-workspace.png（新草稿工作区已带入所选条款）、r9-h-history-no-carry.png（对话历史条目操作区，无带入入口的对照证据）。</p>
         </div>
-        <div class="shot">
+        <div class="shot-grid">
           <figure class="shot">
-            <img src="r9-h-history-no-carry.png" alt="历史合同条目可用操作，无条款带入新稿入口">
-            <figcaption>R9-H：条目操作区无条款挑选带入新稿入口。</figcaption>
+            <img src="r9-s-carry-modal.png" alt="挑选条款带入新草稿弹窗与条款勾选">
+            <figcaption>条款弹窗：条款列表、草稿名称输入、确认按钮随勾选启用。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-s-carry-result-workspace.png" alt="新草稿工作区正文已带入所选历史条款">
+            <figcaption>新草稿：所选第一条条款正文进入工作区，待填写槽位保留。</figcaption>
           </figure>
         </div>
       </div>
@@ -528,6 +534,258 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   </div>
 </section>
 
+<section id="smoke">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">SMOKE TEST</div>
+      <h2>非对话链路冒烟测试（2026-12-07）</h2>
+      <p>在既有对话用例之外，对首页与会话列表、合同库 / 用工库列表与详情、规则库、模板库、个人中心、账号安全、履约日历及各导出入口做冒烟；导出文件本体已下载校验格式与关键字段。页面截图随本报告托管，导出样本保存在测试记录目录，未随 Pages 发布。</p>
+    </div>
+
+    <div class="cards">
+      <div class="issue">
+        <div class="top"><h3>R9-S-A · 首页、新建对话入口与历史会话列表</h3><span class="tag pass">通过</span></div>
+        <div class="row">
+          <b>功能模块：</b><p>工作台首页 · 新建对话、历史会话列表、侧边会话搜索、更早会话展开、历史会话打开。</p>
+        </div>
+        <div class="row">
+          <b>实测：</b><p>首页「新建对话」入口可进入空白对话（发送按钮在未输入时禁用）；历史会话列表显示标题摘要、时间与状态；侧边搜索框按关键词过滤会话；「更早的对话」可展开历史条目；点击历史条目正常打开对应会话，标题与材料状态正确显示，未出现空白页或报错提示。</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="r9-s-home-final.png" alt="工作台首页与历史会话列表">
+            <figcaption>首页：新建对话入口、历史会话列表与右侧履约概览。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-s-home-search.png" alt="侧边会话搜索按关键词过滤">
+            <figcaption>侧边搜索：按关键词过滤历史会话条目。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-s-new-conversation.png" alt="新建对话空白状态与禁用发送按钮">
+            <figcaption>新建对话：空白 composer，未输入内容时发送按钮禁用。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-s-home-history-expand.png" alt="更早对话展开后的历史会话列表">
+            <figcaption>历史列表：「更早的对话」可展开更早条目。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>R9-S-B · 合同库列表、搜索、空状态与合同详情</h3><span class="tag pass">通过</span></div>
+        <div class="row">
+          <b>功能模块：</b><p>合同库 · 列表展示、关键词搜索、无结果空状态、已归档合同详情页。</p>
+        </div>
+        <div class="row">
+          <b>实测：</b><p>合同库列表正常渲染合同卡片（标题、办理中 / 已归档状态、说明、日期）；搜索「租赁」后列表过滤为相关合同（已归档 7 份、办理中 26 项）；无匹配关键词时显示「没有找到相关合同。可以试试合同名称、类型或对方名称。」与 0 / 0 统计；点开已归档合同详情，基本信息（对方、合同总额、到期日、计费方式、类型、我方身份）、最终版合同文件、履约关键节点与关联对话入口完整显示。</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="r9-s-contracts-list.png" alt="合同库列表与全库统计">
+            <figcaption>合同库：卡片列表、状态标签、搜索框与台账导出 / 上传入口。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-s-contract-detail.png" alt="已归档合同详情基本信息与最终版文件">
+            <figcaption>合同详情：基本信息、归档稿文件、导出入口与履约节点。</figcaption>
+          </figure>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="r9-s-contracts-search.png" alt="合同库关键词搜索过滤结果">
+            <figcaption>搜索「租赁」：列表按合同名称 / 类型 / 对方名称过滤。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-s-contracts-empty.png" alt="合同库无匹配结果空状态">
+            <figcaption>空状态：无匹配合同提示文案与 0 份 / 0 项统计正常。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>R9-S-C · 用工库列表、员工档案详情与搜索空状态</h3><span class="tag pass">通过</span></div>
+        <div class="row">
+          <b>功能模块：</b><p>用工库 · 员工档案列表、档案详情、关键词搜索空状态。</p>
+        </div>
+        <div class="row">
+          <b>实测：</b><p>用工库显示 4 份已归档员工档案（姓名、岗位、事项类型、简介、入职日期、关联历史对话标识）；点开员工档案详情，姓名、岗位、入职日期、事项类型、离职日期、已归档文件、关键用工时间、处理意见与待补充事项分区完整；无匹配员工时显示「没有找到匹配的用工事项。请调整搜索词。」</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="r9-s-employment-list.png" alt="用工库员工档案列表">
+            <figcaption>用工库：4 份已归档员工档案卡片。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-s-employment-detail.png" alt="员工档案详情页">
+            <figcaption>档案详情：基本信息、归档文件、用工时间线与处理意见。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-s-employment-empty.png" alt="用工库搜索无结果空状态">
+            <figcaption>用工库空状态：无匹配用工事项提示文案正常显示。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>R9-S-D · 规则库与模板库页签展示</h3><span class="tag pass">通过</span></div>
+        <div class="row">
+          <b>功能模块：</b><p>公司规则库分组列表；合同模板库公共模板 / 企业自有模板双页签。</p>
+        </div>
+        <div class="row">
+          <b>实测：</b><p>规则库 4 条长期规则按分类分组展示，正文、规则哈希标识、添加来源、最近使用时间、适用范围与启用状态在位（规则可读名称标签问题见 OBS-02）；模板库公共模板页签加载通用 / 采购 / 劳动 / 租赁 / 承揽等示范文本及来源标注；切换企业自有模板页签显示 2 份自有模板及其版本与更新时间。</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="r9-s-rules-page.png" alt="规则库分组规则列表">
+            <figcaption>规则库：规则按分类分组，正文与来源状态可见。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-s-templates-public.png" alt="模板库公共模板页签列表">
+            <figcaption>公共模板页签：通用 / 采购 / 劳动 / 租赁等示范文本与来源标注。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-s-templates-own.png" alt="模板库企业自有模板页签">
+            <figcaption>自有模板页签：2 份企业模板、版本号与更新时间。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>R9-S-E · 个人中心统计、账号安全与履约日历</h3><span class="tag pass">通过</span></div>
+        <div class="row">
+          <b>功能模块：</b><p>公司资料概览统计、账号与安全页面、履约提醒日历页。</p>
+        </div>
+        <div class="row">
+          <b>实测：</b><p>公司资料页企业信息、已归档合同 56 份、用工档案 4 份、已启用规则预览与近期履约节点正常展示；账号安全页登录账号（脱敏）、企业角色、登录密码、手机验证、登录邮箱、其他设备管理与数据隐私入口完整；履约日历打开当月（2026 年 12 月）月视图与近期履约事项。顶部导航「首页 / 合同库 / 用工库 / 公司规则库 / 合同模板库 / 公司资料 / 账号与安全」及「历史对话 / 返回合同库 / 返回用工库 / 查看履约日历」互链均可正常到达对应页面，未发现错位跳转或报错页面。</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="r9-s-profile-stats.png" alt="公司资料页统计数字展示">
+            <figcaption>公司资料：企业信息、归档合同 56 份、用工档案 4 份与规则预览。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-s-account.png" alt="账号与安全页面">
+            <figcaption>账号安全：登录账号（脱敏）、企业角色、密码 / 手机 / 邮箱与设备管理入口。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-s-reminders.png" alt="履约日历月视图">
+            <figcaption>履约日历：当月日历网格与近期履约事项列表。</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>R9-S-F · 导出链路与下载文件本体校验</h3><span class="tag pass">通过 · PDF 本体仍未验证</span></div>
+        <div class="row">
+          <b>校验方式：</b><p>不点击按钮即止；每份导出文件下载到测试目录后解析文件本体：校验压缩包 / CSV 可解析性、修订痕迹计数，并核对关键当事人、金额、条款名称与法律引用是否在位。</p>
+        </div>
+        <div class="table-wrap" style="margin-top:6px">
+          <table>
+            <thead>
+              <tr><th style="width:22%">导出文件</th><th style="width:18%">入口</th><th style="width:11%">大小</th><th style="width:23%">本体校验结果</th><th>关键字段核对</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>对外修订稿 Word（设备采购合同_修订稿_版本4.docx）</td>
+                <td>审查会话 · 合同工作区「下载对外修订稿」</td>
+                <td>38,738 B</td>
+                <td>docx 压缩包有效可打开；修订痕迹在位：插入 w:ins 4 处、删除 w:del 3 处。</td>
+                <td>甲方觅径科技有限公司、乙方华东机械设备有限公司、第二条付款方式、第六条万分之五违约金、第四条质保三年、第七条天津管辖在位。</td>
+              </tr>
+              <tr>
+                <td>审查净版 Word（设备采购合同_净版_版本4.docx）</td>
+                <td>审查会话 · 合同工作区「下载净版 Word」</td>
+                <td>38,592 B</td>
+                <td>docx 压缩包有效；无修订痕迹（ins 0 / del 0）。</td>
+                <td>双方名称、付款方式、违约金条款、质保三年、维保五年、天津管辖在位。</td>
+              </tr>
+              <tr>
+                <td>起草合同净版 Word（劳动合同_净版.docx）</td>
+                <td>起草会话 · 文书工作区「下载净版 Word」</td>
+                <td>40,901 B</td>
+                <td>docx 压缩包有效；无修订痕迹；24 个待填写槽位完整保留。</td>
+                <td>甲方觅径科技有限公司、乙方张伟、岗位仓库管理员、经营地址在位；日期、证件号等无现成依据字段仍为待填写占位。</td>
+              </tr>
+              <tr>
+                <td>咨询答复 Word（法务咨询答复.docx）</td>
+                <td>用工咨询会话 ·「下载答复」</td>
+                <td>39,160 B</td>
+                <td>docx 压缩包有效可打开，答复正文完整。</td>
+                <td>二倍工资、《劳动合同法》第八十二条、第十四条、劳动合同法标题在位。</td>
+              </tr>
+              <tr>
+                <td>归档合同详情 Word（房屋租赁合同_归档稿1.docx）</td>
+                <td>已归档合同详情 ·「导出 Word」</td>
+                <td>42,322 B</td>
+                <td>docx 压缩包有效；无修订痕迹。</td>
+                <td>对方锦柏商业有限公司、月租金 8,100 元、年租金 97,200 元、所选历史条款正文在位。</td>
+              </tr>
+              <tr>
+                <td>归档台账 CSV（合同台账.csv）</td>
+                <td>合同库页 ·「导出归档台账」</td>
+                <td>6,389 B</td>
+                <td>UTF-8 BOM、CSV 可正常解析；表头 11 列、56 条归档记录。</td>
+                <td>合同名称、对方、我方身份、合同类型、合同总额、归档状态、签订日期、合同到期日、提醒数量、最早待办提醒日、计费方式列齐全。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot">
+            <img src="r9-s-contract-workspace.png" alt="审查会话合同工作区导出入口与修订稿视图">
+            <figcaption>审查会话工作区：净版 Word、PDF、对外修订稿、原文批注、内部审查说明导出入口。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="r9-s-draft-workspace.png" alt="起草合同文书工作区导出入口">
+            <figcaption>起草文书工作区：净版 Word 与 PDF 导出入口，正文回填要素可见。</figcaption>
+          </figure>
+        </div>
+        <div class="row">
+          <b>边界说明：</b><p>PDF 导出文件本体本轮未下载核对，仍列入环境性未验证清单；Word 修订痕迹在本地办公软件中的排版展示同样未在隔离环境复核（见未验证清单）。</p>
+        </div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>R9-S-01 · 条款带入新草稿入口覆盖面不足（OBS-10 遗留观察）</h3><span class="tag p3">P3 低</span></div>
+        <div class="row">
+          <b>功能模块：</b><p>合同库 / 历史会话 · 历史条款复用入口覆盖面。</p>
+        </div>
+        <div class="row">
+          <b>复现步骤：</b><p>① 从首页历史对话侧栏打开任一历史会话；② 查看会话内操作区与侧栏条目的可用按钮；③ 对比已归档合同详情页的「挑选条款带入新草稿」按钮位置与行为。</p>
+        </div>
+        <div class="row">
+          <b>预期行为：</b><p>可复用历史条款的合同稿件，在会话历史入口与合同详情入口都能发起条款挑选、带入新草稿；办理中的合同稿如需沿用条款也有明确操作路径。</p>
+        </div>
+        <div class="row">
+          <b>实际表现：</b><p>条款挑选弹窗与创建草稿链路仅挂在已归档合同详情页；对话历史侧栏条目与会话内操作区（重命名、复制对话链接、删除历史对话、下载答复、归档、查看合同、添加文件、选择模板）没有对应入口；办理中会话无法从当前会话直接发起条款复用。主功能本身已跑通（见 OBS-10），本项为入口可达性与覆盖面问题。</p>
+        </div>
+        <div class="row">
+          <b>截图证据：</b><p>r9-h-history-no-carry.png（历史会话条目操作区，无带入入口）、r9-s-carry-modal.png（归档详情页弹窗入口对照）。</p>
+        </div>
+        <div class="fix"><b>建议处理：</b>评估在会话操作区或办理中合同卡片补充同一「挑选条款带入新草稿」入口；若产品定位仅允许归档合同复用，可在其他入口给出说明或引导到对应合同详情页。</div>
+      </div>
+
+      <div class="issue">
+        <div class="top"><h3>R9-S-02 · 偶发静态资源连接中断（控制台观察）</h3><span class="tag p3">P3 低</span></div>
+        <div class="row">
+          <b>功能模块：</b><p>前端资源加载 · 网络稳定性与失败重试。</p>
+        </div>
+        <div class="row">
+          <b>复现步骤：</b><p>冒烟过程中读取浏览器控制台 error 级别记录；刷新页面后复查资源加载与页面渲染状态。</p>
+        </div>
+        <div class="row">
+          <b>预期行为：</b><p>页面所需静态资源加载成功；偶发网络失败应有自动重试或降级策略，不出现空白页、样式缺失或报错页面。</p>
+        </div>
+        <div class="row">
+          <b>实际表现：</b><p>控制台单次出现 <code>Failed to load resource: net::ERR_CONNECTION_CLOSED</code>；刷新后未复现，页面渲染与各冒烟链路功能未受损；本次未定位到具体失败资源 URL。无界面截图，属运行时日志观察项。</p>
+        </div>
+        <div class="row">
+          <b>建议处理：</b><p>结合服务端 / CDN 访问日志核对静态资源加载失败率与重试策略；后续回归时再次观察控制台是否复现同类资源中断。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="open">
   <div class="wrap">
     <div class="section-head">
@@ -545,10 +803,12 @@ footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-s
           <tr><td>BUG-R9-01</td><td>纯粘贴条款（无附件）合同审查交付失败</td><td><span class="tag p1">P1 阻断 · 本轮复现</span></td><td>编号式、散文式、换表述三次复现；Word 上传对照正常；修复后两类粘贴输入需分别回归；并核对失败会话是否应进入办理中列表与台账。</td></tr>
           <tr><td>OBS-02</td><td>规则面板缺少规则名称 / 编号标签</td><td><span class="tag p3">P3 观察 · 未关闭</span></td><td>审查意见规则引用与规则库列表只展示规则正文；建议补上规则编号 / 名称标签，便于法务回溯命中的内部规则。</td></tr>
           <tr><td>OBS-03</td><td>模块：用工咨询 · 法条检索召回范围；检索结果部门 / 领域噪声</td><td><span class="tag p3">P3 观察 · 样本有限</span></td><td>复现方式：用工 / 租赁 / 采购场景提问后核对答复引用条文的所属领域。本轮用工咨询答复未见无关部门条文；样本量不足，继续观察检索召回范围。</td></tr>
-          <tr><td>OBS-04</td><td>模块：合同台账 · 统计口径；台账统计口径不一致</td><td><span class="tag p2">P2 观察 · 未关闭</span></td><td>预期：两页面对同一批合同状态统计可对账；实际：56（公司资料页） vs 11 + 39 = 50（合同库页）；需后端明确归档、办理中、草稿等状态在两个页面的统计字段定义。证据：r9-f-profile-stats.png、r9-f-contracts-stats.png。</td></tr>
+          <tr><td>OBS-04</td><td>模块：合同台账 · 统计口径；办理中会话状态定义与清理策略</td><td><span class="tag p2">P2 观察 · 未关闭（口径收窄）</span></td><td>归档数两侧已对齐（资料页 56 = 合同库全库归档 56）；办理中 114 项中包含未交付失败会话与草稿会话。需后端明确归档、办理中、草稿等状态字段定义、生命周期与是否自动清理。证据：r9-s-profile-stats.png、r9-s-contracts-list.png（首轮对照：r9-f-profile-stats.png、r9-f-contracts-stats.png）。</td></tr>
           <tr><td>OBS-06</td><td>模块：任务收尾状态展示；历史收尾状态错误横幅</td><td><span class="tag p3">P3 观察 · 未复现</span></td><td>预期：任务正常 / 失败状态提示与实际结果一致；本轮定稿 / 修订轮未再出现错误收尾横幅；建议后端按 request_id 留档任务状态，便于偶发问题回溯定位。</td></tr>
           <tr><td>OBS-09</td><td>自有模板进入起草选择器可见列表</td><td><span class="tag pass">本轮关闭 · 通过</span></td><td>选择器切换企业自有模板来源后两份自有模板可见可取用；后续版本改动选择器来源联动时需回归本项。</td></tr>
-          <tr><td>OBS-10</td><td>历史合同条款挑选确认后带入新稿</td><td><span class="tag p3">待实现 · 未关闭</span></td><td>本轮合同库条目仅支持继续原对话、上传对方回稿、归档等；无条款挑选带入新稿入口；不按通过计。</td></tr>
+          <tr><td>OBS-10</td><td>历史合同条款挑选确认后带入新稿</td><td><span class="tag pass">本轮关闭 · 功能跑通</span></td><td>归档合同详情页条款弹窗可勾选条款、填写草稿名并创建新草稿，所选条款进入新稿正文（会话 c20d7bea-905c-4184-a897-a4fbced77dc2）；入口覆盖面问题单列 R9-S-01。</td></tr>
+          <tr><td>R9-S-01</td><td>模块：历史会话 / 合同卡片；条款复用入口覆盖面</td><td><span class="tag p3">P3 低 · 未关闭</span></td><td>带入入口仅在已归档合同详情页；对话历史侧栏与办理中会话操作区无同一入口。建议补充入口或在其他入口给出到合同详情的引导。</td></tr>
+          <tr><td>R9-S-02</td><td>模块：前端资源加载；偶发静态资源连接中断</td><td><span class="tag p3">P3 低 · 观察</span></td><td>控制台单次出现 net::ERR_CONNECTION_CLOSED，刷新后未复现、功能未受损；建议核对资源加载失败率、重试与降级策略，后续回归继续观察。</td></tr>
           <tr><td>文案瑕疵</td><td>零字节文件提示双句号</td><td><span class="tag p3">P3 文案</span></td><td>提示末尾「。。」改为单句号；其余空文件 / 损坏文件兜底分支可在后续版本一并核对措辞。</td></tr>
         </tbody>
       </table>
