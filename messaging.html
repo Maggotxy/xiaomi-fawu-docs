@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小觅法务 · 产品口径定稿（功能介绍 / 技术特色 / 产品介绍）</title>
+<meta name="description" content="小觅法务对外口径基线：定位、三大支柱功能介绍、标准流程、差异化对照、技术特色可主张与禁止表述、术语对照和可直接粘贴文案。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{
+  --ink:#16202a; --sub:#4a5664; --muted:#78838f; --line:#e5e9ee;
+  --bg:#f7f8fa; --card:#ffffff; --soft:#f1f4f8; --soft2:#eaeef3;
+  --brand:#1f5fe0; --brand-deep:#1748a8; --gold:#a97e35; --green:#294e3c;
+  --radius:16px; --shadow:0 12px 32px rgba(22,32,42,.10);
+  --serif:"Songti SC","Noto Serif SC","SimSun",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--brand);text-decoration:none}
+img{max-width:100%;display:block}
+
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;flex:none;color:var(--ink)}
+.brand-mark{width:27px;height:27px;flex:none}
+.brand .word{font-weight:700;font-size:18px;letter-spacing:.5px;white-space:nowrap}
+.brand span{color:var(--muted);font-weight:400;font-size:13px;margin-left:2px;white-space:nowrap}
+.nav-links{display:flex;gap:22px;font-size:14px;align-items:center}
+.nav-links a{color:var(--sub)}
+.nav-links a:hover{color:var(--brand)}
+.nav-cta{display:inline-flex;align-items:center;background:var(--brand);color:#fff!important;border-radius:10px;padding:8px 16px;font-weight:600;font-size:14px}
+
+.hero{padding:52px 0 34px}
+.hero h1{font-family:var(--serif);font-size:32px;line-height:1.35;font-weight:700;margin-bottom:14px}
+.hero p.lead{font-size:15.5px;color:var(--sub);max-width:780px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+.badges span{font-size:12.5px;color:var(--sub);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 13px}
+
+section{padding:40px 0}
+.band{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-head{margin-bottom:24px}
+.section-head .kicker{font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:8px}
+.section-head h2{font-family:var(--serif);font-size:25px;font-weight:700;margin-bottom:10px}
+.section-head p{color:var(--sub);font-size:15px;max-width:760px}
+
+.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.toc a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink)}
+.toc a b{display:block;font-size:14.5px;margin-bottom:4px}
+.toc a span{font-size:12.5px;color:var(--muted)}
+
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:13.5px}
+th,td{padding:13px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-weight:600;color:var(--sub);font-size:13px}
+tr:last-child td{border-bottom:none}
+td .tag{display:inline-block;font-size:11.5px;color:var(--muted);background:var(--soft2);border-radius:6px;padding:1px 8px;margin:2px 4px 2px 0}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h3{font-size:16px;margin-bottom:10px}
+.card p,.card li{font-size:13.5px;color:var(--sub)}
+.card ul{margin-top:10px;display:grid;gap:8px}
+.card li{list-style:none;display:flex;gap:9px}
+.card li::before{content:"—";color:var(--muted);flex:none}
+
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-bottom:22px}
+.pillar-top{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:16px}
+.pillar-top h3{font-size:18px}
+.pillar-top .one-liner{font-size:13px;color:var(--brand);font-weight:600}
+.pillar-body{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.pillar-body h4{font-size:13px;color:var(--muted);letter-spacing:1px;margin:0 0 8px;text-transform:uppercase}
+.steps{display:grid;gap:10px}
+.steps .step{display:flex;gap:12px;font-size:13.5px;color:var(--sub)}
+.steps .step b{width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--brand);font-size:12.5px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+.deliver{display:grid;gap:14px}
+.deliver ul{display:grid;gap:7px}
+.deliver li{list-style:none;font-size:13px;color:var(--sub);display:flex;gap:9px}
+.deliver li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brand);margin-top:10px;flex:none}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shots figure{margin:0}
+.shots img{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--soft2)}
+.shots figcaption{font-size:12px;color:var(--muted);margin-top:5px}
+.note{font-size:12.5px;color:var(--sub);background:var(--soft);border-left:3px solid var(--gold);border-radius:10px;padding:12px 15px;margin-top:14px}
+
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.flow-step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.flow-step .no{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--brand);margin-bottom:8px}
+.flow-step h3{font-size:14.5px;margin-bottom:6px}
+.flow-step p{font-size:13px;color:var(--sub)}
+
+.copyblock{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px}
+.copyblock h3{font-size:15px;margin-bottom:6px}
+.copyblock .src{font-size:12px;color:var(--muted);margin-bottom:14px}
+.copyblock .paste{background:var(--soft);border:1px dashed var(--soft2);border-radius:12px;padding:16px 18px;font-size:14px;color:var(--ink);display:grid;gap:10px}
+.copyblock .paste p{color:var(--sub)}
+.copyblock .paste b{color:var(--ink)}
+
+.warn-list{display:grid;gap:12px}
+.warn-list li{list-style:none;font-size:13.5px;color:var(--sub);display:flex;gap:10px}
+.warn-list li::before{content:"×";color:#b3392f;font-weight:700;flex:none}
+.say-list li::before{content:"✓";color:var(--green)}
+
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;margin-top:20px}
+.footer-inner{display:grid;gap:6px}
+
+@media (max-width:900px){
+  .hero h1{font-size:25px}
+  .toc,.grid2,.pillar-body{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .brand span{display:none}
+}
+@media (max-width:560px){.flow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" width="27" height="27" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4.26 2 L20.31 9.89 V30.02 L4.17 38 Z M35.74 11.22 L24.03 17.07 L23.95 30.02 L35.83 38 Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/></svg>
+      <span class="word">小觅法务</span><span>产品口径定稿</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">产品介绍页</a>
+      <a href="issues.html">问题清单</a>
+      <a href="report-r8.html">R8 验收报告</a>
+      <a href="#tech">技术特色口径</a>
+      <a href="https://mjvia.com" target="_blank" rel="noopener">官网</a>
+      <a class="nav-cta" href="https://app.mjvia.com/" target="_blank" rel="noopener">进入工作台</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>产品口径定稿：功能介绍、技术特色与产品介绍一套基线</h1>
+    <p class="lead">本页对照官网现行口径、工作台真实功能与后端实现，先诊断现有文档站文案为什么拧巴，再给出可直接粘贴的定位、三大支柱、流程、差异化和技术表述。页面与代码改动须在口径确认后再落到线上。</p>
+    <div class="badges">
+      <span>依据：官网 mjvia.com 现行页面</span>
+      <span>依据：工作台实测截图与后端模块</span>
+      <span>用途：产品评审 / 售前话术 / 文档站改写</span>
+      <span>状态：内部评审稿，价格等事项待拍板</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">CONTENTS</div>
+      <h2>本页目录</h2>
+    </div>
+    <div class="toc">
+      <a href="#diagnosis"><b>一、现状诊断</b><span>现有文案哪里和真实产品、官网口径不一致</span></a>
+      <a href="#positioning"><b>二、定位定稿</b><span>一句话介绍、目标客户、不适合的场景</span></a>
+      <a href="#pillars"><b>三、三大支柱功能介绍</b><span>合同审查 / 用工预检 / 企业知识</span></a>
+      <a href="#flow"><b>四、标准流程定稿</b><span>四步链路，替换现有五步叙述</span></a>
+      <a href="#diff"><b>五、差异化对照</b><span>与通用 AI 对话、与律师的分工边界</span></a>
+      <a href="#tech"><b>六、技术特色口径</b><span>可主张、谨慎表述、禁止承诺三张清单</span></a>
+      <a href="#terms"><b>七、术语对照</b><span>旧用词 → 定稿用词与统一说明</span></a>
+      <a href="#copy"><b>八、可直接粘贴文案</b><span>标题、Hero、卡片、流程、FAQ 短答</span></a>
+      <a href="#open"><b>九、待拍板事项</b><span>价格、配色、信息架构、隐私配置核对</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="diagnosis" class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">DIAGNOSIS</div>
+      <h2>一、现状诊断：现有文档站文案为什么显得奇怪</h2>
+      <p>官网产品页已经按「合同审查、用工预检、企业知识」三条业务线组织；文档站仍按后台模块罗列，两套口径叠加，读者先看到的是一堆管理功能，而不是产品解决什么问题。</p>
+    </div>
+    <table>
+      <thead>
+        <tr><th style="width:22%">问题</th><th style="width:28%">文档站现状表述</th><th style="width:30%">应回到的口径</th><th style="width:20%">造成的影响</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>定位术语两套并存</b></td>
+          <td>对外叫「法务对话咨询、合同档案管理、用工档案管理、规则库、模板库」等模块名；官网叫「合同审查、用工预检、企业知识」。</td>
+          <td>对外只讲三大业务支柱；后台模块名保留在工作台内，作为支柱下的支撑能力出现。</td>
+          <td>客户分不清哪些是卖点、哪些是后台设置；介绍像产品说明书，不像解决方案。</td>
+        </tr>
+        <tr>
+          <td><b>核心差异化没进首屏</b></td>
+          <td>Hero 讲「梳理条款、风险、模板、沉淀档案」；没有强调审查与修改分开、意见对应原文、人确认后才改、缺信息不替填默认值。</td>
+          <td>首屏先讲四条可感知差异：立场、原文落点、确认后修订、记录可追溯。</td>
+          <td>和通用 AI 聊天工具拉不开区别，价值感偏弱。</td>
+        </tr>
+        <tr>
+          <td><b>流程终点讲错了</b></td>
+          <td>现有五步：提出问题 → 获取结果 → 核对法条 → 归档 → 复用规则模板；把归档和复用当终点。</td>
+          <td>四步业务流程：上传说明立场 → 条款级意见 → 决定采纳范围 → 生成修订并导出；归档追溯是交付后的留存结果。</td>
+          <td>弱化了客户最能感知的产出：修订稿、修改前后对照、带修订标记的 Word。</td>
+        </tr>
+        <tr>
+          <td><b>能力卡片层级混乱</b></td>
+          <td>八张卡片把「任务能力」（咨询、法源追溯）和「工作台模块」（档案、规则、模板、日历、权限）并列同级。</td>
+          <td>上层是三大支柱；档案检索、日历提醒、成员权限、账号安全、导出归入「工作台基础能力」小节。</td>
+          <td>卡片数量多但重点散，评审和演示时抓不住主线。</td>
+        </tr>
+        <tr>
+          <td><b>技术特色缺位，且个别表述需核对实现</b></td>
+          <td>站点没有对外技术口径区块；边界区提到诊断快照默认关闭、结论需复核，未区分「来源与版本校验」和「第二遍法律正确性复核」。</td>
+          <td>技术表述只讲可核验事实：原文绑定、版本事务、规则留痕、权限隔离、过程记录；正确性复核边界如实写明。</td>
+          <td>评审方无法判断产品壁垒；若宣传与实现不符，存在售前承诺风险。</td>
+        </tr>
+        <tr>
+          <td><b>客户画像发散</b></td>
+          <td>受众列了初创中小企业、业务运营团队、已有法务团队三类；官网聚焦「没有专职法务、但常签合同办入职的成长型企业」。</td>
+          <td>主画像：无专职法务或仅一人兼岗、年合同量中等的成长型企业；已有法务作为辅助分流场景放在次位。</td>
+          <td>主定位被稀释，销售开场容易讲偏。</td>
+        </tr>
+        <tr>
+          <td><b>信任事实没有上桌</b></td>
+          <td>提到档案留存和法条追溯，但原件与版本保留、规则版本冻结、法条固定版本、修订记录与导出标记这些可核验事实没有成组呈现。</td>
+          <td>在合同审查支柱和技术口径中成组说明：原件、当前稿、用户选择、规则版本、法条版本各有记录。</td>
+          <td>「可追溯」停在形容词层面，缺少让评审方放心的证据点。</td>
+        </tr>
+        <tr>
+          <td><b>口径冲突尚未统一</b></td>
+          <td>价格：官网 4,980 元/年，内部草稿 4,999 元/年；品牌色：站点旧蓝，官网深绿 #294e3c；产品称谓：站点「AI 法务助手」，官网「企业法务 AI」。</td>
+          <td>对外页面先统一称谓与口径；价格、配色列入待拍板清单，确认前不在文档站写具体价格与未决议题。</td>
+          <td>同一产品在不同页面说法不一致，影响专业观感。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="positioning">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">POSITIONING</div>
+      <h2>二、定位定稿</h2>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <h3>推荐定位句（对外主口径）</h3>
+      <p style="font-size:15.5px;color:var(--ink)">小觅法务是面向中小企业的企业法务 AI：把合同审查、用工预检和企业知识做成可执行、可复核的日常流程——意见对应原文，改不改由你决定，过程和记录留档可追溯。</p>
+      <p style="margin-top:12px"><span class="tag">品牌名：小觅法务</span><span class="tag">运营主体：天津觅径科技有限公司</span><span class="tag">品类：企业法务 AI / 日常法务辅助工具</span><span class="tag">不是律师事务所</span></p>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>适合谁</h3>
+        <ul>
+          <li>没有专职法务，或只有一名兼岗人员，日常要签采购、销售、服务、租赁、外包开发、保密等合同的成长型企业。</li>
+          <li>需要在入职文件、试用期、离职解除、补偿、社保、竞业限制等事项上先核对情形、程序和依据的企业。</li>
+          <li>希望合同、用工记录、企业规则和常用模板集中留存，换人接手不用从零翻旧合同的团队。</li>
+          <li>已有常年法律顾问，需要内部先完成重复初审、资料整理和风险过滤的企业。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>不适合谁 / 不能承接的场景</h3>
+        <ul>
+          <li>需要执业律师出具正式法律意见书、代理诉讼或仲裁的场合。</li>
+          <li>重大交易、复杂争议、涉刑涉税等需要专业法律判断的事务。</li>
+          <li>希望把 AI 输出当作最终结论、不做人工复核的用法。</li>
+          <li>要求当前版本全链路私有化部署、境内处理或零留存的采购需求（需单独核实能力后答复）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">口径底线：AI 审查不替代执业律师出具正式法律意见；客户合同资料不作为训练通用模型的数据集；未检索到法源时如实说明，不编造引文；缺少的事实和商业条件明确提出，不替用户填写默认金额、比例或期限。</div>
+  </div>
+</section>
+
+<section id="pillars" class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">CORE PILLARS</div>
+      <h2>三、三大支柱功能介绍定稿</h2>
+      <p>对外介绍按这三条业务线展开。每条先讲客户场景和产品动作，再列可见交付；工作台里的档案、规则、模板、日历、权限等模块归入支撑层，不与支柱并列成卖点。</p>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-top">
+        <h3>支柱一 · 合同审查（主推场景）</h3>
+        <div class="one-liner">一句话卖点：意见落到原条款，改不改由你决定；每份改动都能回看依据和版本。</div>
+      </div>
+      <div class="pillar-body">
+        <div>
+          <h4>产品动作</h4>
+          <div class="steps">
+            <div class="step"><b>1</b><span>上传合同文件或直接粘贴编号条款、白话节选；说明我方代表哪一方、本次最关注什么。</span></div>
+            <div class="step"><b>2</b><span>输出条款级审查意见：当前约定、可能后果、建议改为；每条意见定位到合同原文条款，可跳转查看。</span></div>
+            <div class="step"><b>3</b><span>意见标注本条参考的公司规则与本次引用的法规条文；规则与法条依据分开列出，可展开核对来源。</span></div>
+            <div class="step"><b>4</b><span>用户逐条决定采纳哪些；未要求改动的付款、验收、违约责任等条款逐字保留，不被顺带改写。</span></div>
+            <div class="step"><b>5</b><span>确认后按当前合同版本生成修订稿，提供修改前后对照与修订记录；导出带修订标记的 Word，定稿归档合同库。</span></div>
+          </div>
+        </div>
+        <div class="deliver">
+          <div>
+            <h4>可见交付</h4>
+            <ul>
+              <li>条款级审查意见与原文定位入口</li>
+              <li>命中的公司规则条目与引用法条列表</li>
+              <li>修订稿视图：修订标记、批注、前后对照</li>
+              <li>原件、当前稿、修订记录与导出文件留存</li>
+              <li>合同档案、履约节点与 Word / PDF 导出</li>
+            </ul>
+          </div>
+          <div class="shots">
+            <figure><img src="审查处理流程.png" alt="审查处理流程分阶段展示"><figcaption>审查阶段留痕</figcaption></figure>
+            <figure><img src="意见追溯与法条引用.png" alt="意见定位原文并标注规则与法条"><figcaption>意见追溯规则与法条</figcaption></figure>
+            <figure><img src="修订稿标记视图.png" alt="修订稿编辑器修改痕迹视图"><figcaption>修订稿痕迹与批注</figcaption></figure>
+            <figure><img src="修订前后对照.png" alt="局部修订前后对照"><figcaption>前后对照与条款保留</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="note">边界：审查意见是日常法务辅助提示，不构成执业法律意见；检索命中法条只证明来源存在，是否适用于本案仍取决于事实、时点和专业判断。</div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-top">
+        <h3>支柱二 · 用工预检</h3>
+        <div class="one-liner">一句话卖点：行动之前先把情形、程序和补偿想清楚；同类员工情况在档案里可回看。</div>
+      </div>
+      <div class="pillar-body">
+        <div>
+          <h4>产品动作</h4>
+          <div class="steps">
+            <div class="step"><b>1</b><span>围绕入职文件、试用期、离职解除、补偿、社保、加班费、竞业限制等日常用工问题提问。</span></div>
+            <div class="step"><b>2</b><span>先区分情形与前提事实，再给处理思路、补偿口径和程序提示；事实不足时明确追问，不替用户假设。</span></div>
+            <div class="step"><b>3</b><span>答复关联可点开的法规条文；多轮追问承接上文语境，不重复已说明的背景。</span></div>
+            <div class="step"><b>4</b><span>处理意见与待补充事项归入员工用工档案，后续同一会话可召回历史记录继续处理。</span></div>
+          </div>
+        </div>
+        <div class="deliver">
+          <div>
+            <h4>可见交付</h4>
+            <ul>
+              <li>结构化用工答复与前提提醒</li>
+              <li>法条依据链接与法规详情页</li>
+              <li>用工档案：岗位、入职日期、事项类型、处理意见、待补充材料</li>
+              <li>历史会话与员工档案上下文召回</li>
+            </ul>
+          </div>
+          <div class="shots">
+            <figure><img src="对话咨询回复.png" alt="用工或合同咨询答复与依据"><figcaption>咨询答复与法条依据</figcaption></figure>
+            <figure><img src="用工档案详情.png" alt="用工档案详情"><figcaption>用工档案与待补充事项</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="note">边界：不替代劳动争议仲裁、诉讼策略或个案代理；涉及解除、补偿等结论前，需结合完整事实与专业意见复核。</div>
+    </div>
+
+    <div class="pillar">
+      <div class="pillar-top">
+        <h3>支柱三 · 企业知识留存</h3>
+        <div class="one-liner">一句话卖点：企业自己的规则和记录留在工作区，下次同类事项不用从零翻旧合同。</div>
+      </div>
+      <div class="pillar-body">
+        <div>
+          <h4>产品动作</h4>
+          <div class="steps">
+            <div class="step"><b>1</b><span>维护公司资料：企业名称、行业、规模、所在地等基础信息，作为处理事项的背景。</span></div>
+            <div class="step"><b>2</b><span>经所有者或管理员确认的长期业务要求沉淀为规则，标注分类与适用场景；规则版本在本次审查或起草中冻结使用。</span></div>
+            <div class="step"><b>3</b><span>历史合同与用工档案按权限检索；同类交易、历史条款和员工情况作为后续处理的上下文。</span></div>
+            <div class="step"><b>4</b><span>常用模板、官方示范文本与企业自有模板分类管理；可查看条款、下载 DOCX，或基于模板参考起草。</span></div>
+          </div>
+        </div>
+        <div class="deliver">
+          <div>
+            <h4>可见交付</h4>
+            <ul>
+              <li>企业规则条目、分类、适用场景与补充说明</li>
+              <li>合同库、用工档案与关键词检索</li>
+              <li>企业自有模板与标准模板库</li>
+              <li>可复用的历史上下文与处理记录</li>
+            </ul>
+          </div>
+          <div class="shots">
+            <figure><img src="规则新增表单.png" alt="企业规则新增表单"><figcaption>规则入库与场景标注</figcaption></figure>
+            <figure><img src="模板库列表.png" alt="合同模板库分类列表"><figcaption>模板分类与企业自有模板</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="note">口径说明：这里的「记住」指读取本企业已存档、已确认的记录；规则不会跨企业复用，也不会把客户资料整理成训练通用模型的数据集。</div>
+    </div>
+
+    <div class="card">
+      <h3>工作台基础能力（支撑层，不单列为对外卖点）</h3>
+      <p>以下模块服务于三大支柱，演示和文档中作为「工作台里还有什么」出现，不与支柱卡片同级排列：合同与用工档案检索归档、履约提醒与日历、成员角色与权限、账号安全、Word / PDF 导出、公司资料与隐私说明页。</p>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">WORKFLOW</div>
+      <h2>四、标准流程定稿（四步，替换现有五步叙述）</h2>
+      <p>流程按客户视角组织：先讲立场和材料，再看意见，再做决定，最后拿到修订稿和归档记录。</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="no">01</div>
+        <h3>上传并说明立场</h3>
+        <p>上传合同或粘贴条款，说明我方代表哪一方、本次最关心什么；必要时补充附件与背景事实。</p>
+      </div>
+      <div class="flow-step">
+        <div class="no">02</div>
+        <h3>拿到条款级意见</h3>
+        <p>意见对应到原文条款；缺少的附件、事实和商业条件会被明确提出；同步标注参考规则与法条依据。</p>
+      </div>
+      <div class="flow-step">
+        <div class="no">03</div>
+        <h3>决定采纳范围</h3>
+        <p>逐条判断哪些改、哪些不改、哪些先和对方谈；系统不替用户填写默认金额、比例或期限。</p>
+      </div>
+      <div class="flow-step">
+        <div class="no">04</div>
+        <h3>生成修订并导出</h3>
+        <p>按当前版本生成修订，查看理由与前后对照；导出带修订标记的 Word；定稿归档，正文与修订记录可追溯。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="diff" class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">DIFFERENTIATION</div>
+      <h2>五、差异化对照口径</h2>
+    </div>
+    <table>
+      <thead>
+        <tr><th style="width:18%">维度</th><th style="width:38%">通用 AI 对话工具</th><th style="width:44%">小觅法务</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>立场</b></td><td>给中立回答，不区分用户代表哪一方。</td><td>按用户说明的我方立场看问题，意见围绕本企业风险和履约条件组织。</td></tr>
+        <tr><td><b>依据落点</b></td><td>建议偏笼统，难对应到合同具体条款；引文来源可能无法核对版本。</td><td>意见定位到原文条款；法条按固定版本读回，展示条文原文与效力状态；规则与法条分列可查。</td></tr>
+        <tr><td><b>改稿方式</b></td><td>常常直接改写，改了哪里、依据什么改的说不清。</td><td>审查与修改分开：先出意见，用户确认采纳后才绑定当前版本生成修订；原件、当前稿和修订记录保留。</td></tr>
+        <tr><td><b>缺信息处理</b></td><td>缺事实时可能补一个看起来合理的默认值。</td><td>缺附件、事实或商业条件时明确提出待确认，不替用户填写默认金额、比例和期限。</td></tr>
+        <tr><td><b>留存追溯</b></td><td>对话结束，记录散落，同类问题下次重来。</td><td>合同、用工档案、确认规则、模板和处理记录留在本企业工作区；历史上下文可在权限范围内召回。</td></tr>
+      </tbody>
+    </table>
+    <div class="card" style="margin-top:20px">
+      <h3>与律师 / 法律顾问的分工（对外回答口径）</h3>
+      <p>两者不是替代关系：小觅法务处理日常、高频、常规的合同与用工事务，完成初审、核对、整理和留痕；律师处理重大交易、复杂争议和需要执业判断的事项。工具把重复事务的成本降下来，让专业时间留给真正需要判断的部分。</p>
+    </div>
+  </div>
+</section>
+
+<section id="tech">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">TECHNICAL CLAIMS</div>
+      <h2>六、技术特色对外口径</h2>
+      <p>工程集中在客户能亲手核对的地方：原文定位、证据绑定、版本事务、规则留痕和流程恢复。底层使用哪家模型或检索服务属于实现细节，对外不包装成自研大模型。</p>
+    </div>
+
+    <div class="section-head" style="margin-bottom:14px"><h3 style="font-size:17px">6.1 可以主张的六条（对外表述 + 背后实现）</h3></div>
+    <table>
+      <thead><tr><th style="width:26%">对外可以这样说</th><th style="width:44%">背后真实实现</th><th style="width:30%">表述注意</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>审查与修改分离，写入由确认事务控制</b></td>
+          <td>只读审查先出意见；用户确认后，修改操作才绑定目标合同、可写单元和文书版本；宿主程序持有版本事务与写权限，模型不直接授予写入权限。</td>
+          <td>讲「确认后生成修订、版本与记录留存」；不讲系统自动审批或自动定稿。</td>
+        </tr>
+        <tr>
+          <td><b>意见绑定原文，依据绑定固定版本</b></td>
+          <td>原文按稳定单元定位并校验快照哈希；法条按固定版本读回，核对来源、版本与适用时间；未检索到法源时页面如实说明，不编造引文。</td>
+          <td>法源可打开只证明来源存在；不等同于法律适用成立。</td>
+        </tr>
+        <tr>
+          <td><b>企业规则参与判断，版本与来源可回溯</b></td>
+          <td>规则按合同类型、我方角色、适用场景和本轮任务筛选；本轮规则版本冻结；审查意见绑定实际引用的规则并可展开原文；规则条目与法条依据分开展示。</td>
+          <td>规则适用仍受事实与场景约束；单次例外需用户明确确认。</td>
+        </tr>
+        <tr>
+          <td><b>模型与领域程序分工，流程可恢复</b></td>
+          <td>大模型负责理解、解释、起草与表达；宿主程序负责身份权限、检索、文书版本、导出与审计留痕；Agent 编排负责工具调用顺序、上下文边界和中断后的恢复重试。</td>
+          <td>讲「分工架构与编排留痕」；不讲自研模型本体，不讲模型能力领先。</td>
+        </tr>
+        <tr>
+          <td><b>处理过程与交付记录可回看</b></td>
+          <td>处理阶段、原始回执、工具轮次、用户确认和导出记录持久保存；重试复用已完成的读取；修订稿保留插入、删除与批注记录。</td>
+          <td>记录覆盖处理链路；不承诺保存供应商侧副本或第三方平台日志。</td>
+        </tr>
+        <tr>
+          <td><b>按租户隔离，成员按角色分权</b></td>
+          <td>业务数据按企业租户标识隔离，普通业务连接不能跨租户读取；成员按所有者、管理员、编辑、只读等角色区分可见范围与操作权限；长期规则启用需有权限成员确认。</td>
+          <td>租户隔离不等于认证、加密或合规认证已通过测评；相关资质未核验前不对外宣传。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grid2" style="margin-top:22px">
+      <div class="card">
+        <h3>谨慎表述（可以提，但要留余地）</h3>
+        <ul class="warn-list say-list">
+          <li>检索命中与资料完整不等于法律适用成立；是否适用取决于事实、时点和法律判断。</li>
+          <li>分类、评分等决策信号附带概率与置信度，是内部辅助判断，不作为风险保证；阈值需用自有标注集持续校准。</li>
+          <li>决策通道当前接入外部类型化模型托管 API；可讲「决策问题体系与编排留痕为自研」，不讲「自研决策大模型」。</li>
+          <li>垂直法务模型属于架构预留方向，标注数据持续积累；待自研模型上线并有内部评测对比数字后，再对外讲相关能力。</li>
+          <li>响应速度与并发容量以生产压测结果为准；隔离环境样本不用于宣传稳定 P95 或吞吐指标。</li>
+          <li>现行版本只做来源、版本和写入校验；不存在第二遍模型法律正确性复核，对外不写「独立法律复核」表述。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>禁止承诺（任何页面、话术、报价单都不写）</h3>
+        <ul class="warn-list">
+          <li>「百分百识别风险」「结论绝对正确」「零风险」「准确率行业第一」。</li>
+          <li>替代执业律师、出具法律意见书、代理诉讼或仲裁。</li>
+          <li>客户合同与对话资料用于模型训练。</li>
+          <li>系统自动审批合同、自动绕过法务或人工确认。</li>
+          <li>当前版本全链路私有化、全程境内处理、供应商零留存；未取得书面核实前不作承诺。</li>
+          <li>未核验的资质、认证、等保级别、SLA 响应时限与赔付承诺。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="terms" class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">TERMINOLOGY</div>
+      <h2>七、术语对照：统一对外用词</h2>
+      <p>同一概念只保留一个对外名称；模块名可以出现在工作台界面，但产品介绍、演示话术和文档站标题统一使用右列定稿用词。</p>
+    </div>
+    <table>
+      <thead><tr><th style="width:30%">现状 / 容易出现的旧用词</th><th style="width:30%">定稿对外用词</th><th style="width:40%">说明</th></tr></thead>
+      <tbody>
+        <tr><td>AI 法务助手、法务助手</td><td><b>企业法务 AI（小觅法务）</b></td><td>与官网品类称谓一致；「助手」只作为交互语气，不作为品类名。</td></tr>
+        <tr><td>用工事项咨询、用工档案管理</td><td><b>用工预检</b></td><td>档案留存是预检后的交付结果，功能名以业务场景「预检」为准。</td></tr>
+        <tr><td>规则库、模板库、合同档案、用工档案、公司资料（并列卖点）</td><td><b>企业知识</b></td><td>对外聚合为第三支柱；各模块名在工作台内保留。</td></tr>
+        <tr><td>法务对话咨询</td><td><b>合同审查意见 / 用工预检答复</b></td><td>对话是交互形式，不是功能名称；按任务类型命名输出。</td></tr>
+        <tr><td>法源追溯</td><td><b>法条依据可追溯</b></td><td>面向客户的说法更直白；「法源」可保留在内部技术文档。</td></tr>
+        <tr><td>核心能力八项并列卡片</td><td><b>三大支柱 + 工作台基础能力</b></td><td>层级先业务价值、后支撑模块。</td></tr>
+        <tr><td>风险结论、法律结论</td><td><b>风险提示与处理思路</b></td><td>避免被理解为已出具法律结论；正式判断留给人工复核与执业律师。</td></tr>
+        <tr><td>起草合同、整份重写</td><td><b>基于模板参考起草 / 条款修订</b></td><td>区分模板起草、局部修订与整稿重写三种交付，不混在一个词里。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="copy">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">READY TO PASTE</div>
+      <h2>八、可直接粘贴的定稿文案</h2>
+      <p>以下文案按文档站区块组织；口径确认后替换现有页面文字，截图分组按第三支柱顺序重排。</p>
+    </div>
+
+    <div class="copyblock">
+      <h3>1. 页面标题与搜索描述</h3>
+      <div class="src">用于 index.html 的 title、description、og:title、og:description。</div>
+      <div class="paste">
+        <p><b>标题：</b>小觅法务 · 企业法务 AI｜合同审查、用工预检与企业知识留存</p>
+        <p><b>描述：</b>面向中小企业的企业法务 AI：合同意见对应原文条款，确认后生成修订并导出带修订标记的 Word；用工事项先核对情形、程序与依据；公司规则、合同与用工记录留存可追溯。小觅法务提供日常法务辅助，不替代执业律师。</p>
+      </div>
+    </div>
+
+    <div class="copyblock">
+      <h3>2. Hero 标题、副标题与一句话说明</h3>
+      <div class="src">替换现有首屏 h1、lead 与 plain 说明框。</div>
+      <div class="paste">
+        <p><b>主标题：</b>合同先审清再签，用工材料先核对再办，公司规则和记录留下来。</p>
+        <p><b>副标题：</b>小觅法务是面向中小企业的企业法务 AI。意见对应合同原文，改不改由你决定；处理依据、修订过程和交付记录留档可回看。</p>
+        <p><b>一句话说明：</b>你上传一份合同、说明我方立场，小觅给出条款级审查意见和修改方向；你确认采纳哪些之后，才生成修订稿并导出 Word。缺少的事实和商业条件会明确提出，不替你填默认值。</p>
+      </div>
+    </div>
+
+    <div class="copyblock">
+      <h3>3. 三大支柱卡片标题与正文</h3>
+      <div class="src">替换现有八张能力卡片；支撑模块移至独立小节。</div>
+      <div class="paste">
+        <p><b>合同审查：</b>按合同原文逐条看，意见对应到具体条款；审查与修改分开，你确认后才生成修订，导出带修订标记的 Word；参考的公司规则和引用法条一并标注，可回溯核对。</p>
+        <p><b>用工预检：</b>入职文件逐项核对；离职与解除先分清情形、再算补偿、再看程序。答复关联法条依据，处理意见和待补充事项归入用工档案，历史上下文可继续召回。</p>
+        <p><b>企业知识：</b>公司资料、经你确认的规则、历史合同与用工记录留存下来；同类合同和同类问题下次处理时可调用已有上下文，配合标准模板与企业自有模板完成起草参考。</p>
+      </div>
+    </div>
+
+    <div class="copyblock">
+      <h3>4. 四步流程标题与正文</h3>
+      <div class="src">替换现有五步流程区块。</div>
+      <div class="paste">
+        <p><b>01 上传并说明立场：</b>上传合同或粘贴条款，说明我方代表哪一方、本次最关注什么。</p>
+        <p><b>02 拿到条款级意见：</b>意见对应原文条款；缺少的附件、事实和商业条件明确提出；标注参考规则与法条依据。</p>
+        <p><b>03 决定采纳范围：</b>逐条判断改、不改或先协商；系统不填写默认金额、比例和期限。</p>
+        <p><b>04 生成修订并导出：</b>按当前版本出修订稿，查看理由与前后对照；导出带修订标记的 Word，定稿归档并留存修订记录。</p>
+      </div>
+    </div>
+
+    <div class="copyblock">
+      <h3>5. 边界与 FAQ 短答（与官网口径一致）</h3>
+      <div class="src">用于文档站边界区块和售前常见问答。</div>
+      <div class="paste">
+        <p><b>会直接修改我的合同吗？</b>不会。审查和修改分开：先出审查意见，由你决定采纳哪些；确认之后系统才按当前合同版本生成修订，原件与处理记录保留。</p>
+        <p><b>合同里缺的信息会替我补上吗？</b>不会。缺少的附件、事实和商业条件会明确提出请你确认，不替你填写默认金额或期限。</p>
+        <p><b>意见和依据能核对到哪里？</b>每条意见可定位到合同原文；引用法条可打开对应版本条文；本次参考的公司规则单独列出，可查看规则原文与适用场景。</p>
+        <p><b>可以替代律师吗？</b>不可以。小觅法务是日常法务辅助工具，不是律师事务所，不出具执业法律意见，不代理诉讼仲裁；重大交易与复杂争议请咨询执业律师。</p>
+        <p><b>历史记录下次还能用上吗？</b>在同一企业工作区内，已归档合同、用工档案和确认规则可按权限检索复用；规则与记录不会跨企业混用。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="open" class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">OPEN DECISIONS</div>
+      <h2>九、待拍板事项（口径确认前不落到公开页面）</h2>
+    </div>
+    <table>
+      <thead><tr><th style="width:20%">事项</th><th style="width:34%">现状</th><th style="width:32%">可选方向</th><th style="width:14%">需要谁确认</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>对外挂牌价格</b></td>
+          <td>官网价格页与 FAQ 为 4,980 元/年；内部定价草稿为 4,999 元/年；文档站当前未写价格。</td>
+          <td>统一到同一数字后，官网、报价单、文档站三处同步；席位与年度审查、起草额度按定稿权益表填写。</td>
+          <td>负责人拍板定价口径</td>
+        </tr>
+        <tr>
+          <td><b>站点信息架构</b></td>
+          <td>文档站能力区与截图按后台模块分组；官网已按三支柱组织。</td>
+          <td>方案 A：文档站改为三支柱 + 支撑层；方案 B：保留现有模块分组，仅替换标题与说明文案。建议 A。</td>
+          <td>产品 + 设计</td>
+        </tr>
+        <tr>
+          <td><b>品牌配色</b></td>
+          <td>文档站强调色为旧蓝；官网品牌色为深绿 #294e3c。</td>
+          <td>仅替换 CSS 颜色变量与两处浅底色，页面结构、文案和截图不动；或本轮先不动视觉，只改文案。</td>
+          <td>产品确认视觉节奏</td>
+        </tr>
+        <tr>
+          <td><b>诊断快照对外表述</b></td>
+          <td>文档站边界区写「诊断快照默认关闭」；内部 FAQ 记录生产配置可能为开启、7 天到期清理，两者需先核对实际运行配置。</td>
+          <td>先核对生产后台配置；配置与文案不一致时，要么调整配置，要么把对外说明改成与实际一致的用途、期限和访问范围。</td>
+          <td>技术 + 产品</td>
+        </tr>
+        <tr>
+          <td><b>技术区块是否公开</b></td>
+          <td>本页六条技术口径供内部评审与售前使用；公开官网当前只展示「可追溯、版本留存、确认后修订」等客户可感知点。</td>
+          <td>公开页放精简版三点；决策通道、检索实现、留痕字段等细节留在内部材料与技术说明页。</td>
+          <td>产品决定公开范围</td>
+        </tr>
+        <tr>
+          <td><b>席位与额度表述</b></td>
+          <td>权益草稿含席位、审查份数、起草份数、规则条数等待定数字；对外页面未披露具体额度。</td>
+          <td>定价与权益拍板后，再写清包含范围、折算规则与超量加购；不在报价前口头承诺无限用量。</td>
+          <td>产品 + 商务</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note">本页为内部评审基线，不代表对外已发布承诺。页面上所有功能与截图以工作台实际版本为准；涉及法律适用、重大交易和争议解决的事项，应由专业人员复核。</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>小觅法务 · 产品口径定稿（内部评审稿）</div>
+    <div><a href="index.html">产品介绍页</a> · <a href="issues.html">问题清单</a> · <a href="https://mjvia.com" target="_blank" rel="noopener">官网 mjvia.com</a> · <a href="https://app.mjvia.com/" target="_blank" rel="noopener">工作台 app.mjvia.com</a></div>
+    <div>天津觅径科技有限公司 · 小觅法务提供日常法务辅助，不是律师事务所，不提供执业法律意见；重大、复杂法律事务请咨询执业律师。</div>
+  </div>
+</footer>
+
+</body>
+</html>
