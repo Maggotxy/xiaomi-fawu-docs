@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小觅法务 · 中小企业 AI 法务助手</title>
 <meta name="description" content="小觅法务是面向中小企业的 AI 法务助手：梳理合同条款与用工风险，沉淀合同档案、用工档案、规则与模板，法规依据可逐条追溯。">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="小觅法务 · 中小企业 AI 法务助手">
 <meta property="og:description" content="梳理合同条款与用工风险，沉淀合同、用工档案、规则与模板，法规依据可逐条追溯。">
 <meta property="og:type" content="website">
@@ -35,11 +37,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offs
 /* nav */
 .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{font-weight:700;font-size:18px;letter-spacing:.5px}
-.brand span{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
-.nav-links{display:flex;gap:26px;font-size:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:27px;height:27px;flex:none}
+.brand .word{font-weight:700;font-size:18px;letter-spacing:.5px}
+.brand span{color:var(--muted);font-weight:400;font-size:13px;margin-left:2px}
+.nav-links{display:flex;gap:26px;font-size:14px;align-items:center}
 .nav-links a{color:var(--sub)}
 .nav-links a:hover{color:var(--brand)}
+.nav-cta{display:inline-flex;align-items:center;background:var(--brand);color:#fff!important;border-radius:10px;padding:8px 16px;font-weight:600;font-size:14px}
+.nav-cta:hover{background:var(--brand-deep)}
+.nav-cta-mobile{display:none}
 
 /* hero */
 .hero{padding:60px 0 44px}
@@ -131,6 +138,13 @@ section{padding:54px 0}
 .boundary li{list-style:none;font-size:14px;color:var(--sub);display:flex;gap:10px}
 .boundary li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand);margin-top:10px;flex:none}
 
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.contact-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.contact-card h3{font-size:16px;margin-bottom:12px}
+.contact-card ul{display:grid;gap:10px}
+.contact-card li{list-style:none;font-size:13.5px;color:var(--sub);display:flex;gap:9px;flex-wrap:wrap}
+.contact-card li::before{content:"—";color:var(--muted);flex:none}
+.contact-card a{word-break:break-all}
 footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;margin-top:20px}
 .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .footer-contact{margin-top:14px;display:grid;gap:5px;color:var(--muted);font-size:13px;line-height:1.8}
@@ -138,10 +152,11 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
 @media (max-width:900px){
   .hero-grid,.what-grid,.shot-grid{grid-template-columns:1fr}
-  .cap-grid,.aud-grid{grid-template-columns:1fr 1fr}
+  .cap-grid,.aud-grid,.contact-grid{grid-template-columns:1fr 1fr}
   .flow{grid-template-columns:1fr 1fr}
   .hero h1{font-size:29px}
   .nav-links{display:none}
+  .nav-cta-mobile{display:inline-flex}
 }
 @media (max-width:560px){
   .cap-grid,.aud-grid{grid-template-columns:1fr}
@@ -152,16 +167,21 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
 <nav class="nav">
   <div class="wrap nav-inner">
-    <div class="brand">小觅法务<span>中小企业 AI 法务助手</span></div>
+    <a class="brand" href="index.html" aria-label="小觅法务首页">
+      <img class="brand-mark" src="icon-192.png" alt="小觅法务标识">
+      <span class="word">小觅法务</span><span>中小企业 AI 法务助手</span>
+    </a>
     <div class="nav-links">
       <a href="#what">产品是什么</a>
       <a href="#capability">核心能力</a>
       <a href="#gallery">界面实拍</a>
       <a href="#flow">使用流程</a>
       <a href="#audience">适合谁</a>
-      <a href="#boundary">使用边界</a>
-      <a href="xiaomi-fawu-intro.docx" download>Word 版介绍</a>
+      <a href="#contact">联系我们</a>
+      <a href="https://mjvia.com" target="_blank" rel="noopener">官网</a>
+      <a class="nav-cta" href="https://app.mjvia.com/" target="_blank" rel="noopener">进入工作台</a>
     </div>
+    <a class="nav-cta nav-cta-mobile" href="https://app.mjvia.com/" target="_blank" rel="noopener">进入工作台</a>
   </div>
 </nav>
 
@@ -180,6 +200,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       </ul>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://app.mjvia.com/" target="_blank" rel="noopener">进入工作台</a>
+        <a class="btn btn-ghost" href="https://mjvia.com" target="_blank" rel="noopener">访问官网</a>
         <a class="btn btn-ghost" href="#gallery">先看界面演示</a>
       </div>
       <div class="hero-trust">
@@ -238,7 +259,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
     <div class="section-head">
       <div class="kicker">CORE CAPABILITIES</div>
       <h2>核心能力</h2>
-      <p>六项能力对应工作台里的六个主要区域；每张卡片说明它做什么，以及在页面里可以看到什么。</p>
+      <p>八项能力对应工作台里的主要区域；每张卡片说明它做什么，以及在页面里可以看到什么。</p>
     </div>
     <div class="cap-grid">
       <div class="cap-card">
@@ -276,6 +297,18 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
         <h3>法源追溯</h3>
         <p>风险意见关联法规条文，进入法规详情可查看条文原文、效力标注和来源说明；没有检索到法源时页面会明确说明，不编造引文。</p>
         <div class="see"><b>页面可见：</b>法规详情页、条文原文、效力标注信息</div>
+      </div>
+      <div class="cap-card">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div>
+        <h3>履约提醒与日历</h3>
+        <p>交付、验收等履约节点进入通知面板与履约日历集中呈现，临近节点可回看跟进，减少合同期限遗漏。</p>
+        <div class="see"><b>页面可见：</b>通知列表、履约日历月度节点视图</div>
+      </div>
+      <div class="cap-card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>成员与权限管理</h3>
+        <p>按所有者、管理员、合同编辑、只读成员区分档案可见范围与操作权限；成员邀请与权限配置在账号安全页统一管理。</p>
+        <div class="see"><b>页面可见：</b>成员角色、权限配置与邀请记录入口</div>
       </div>
     </div>
   </div>
@@ -472,6 +505,46 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   </div>
 </section>
 
+<section id="contact" class="band">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">CONTACT</div>
+      <h2>联系我们 · 开通咨询</h2>
+      <p>可先在官网了解产品定位与价格方案；如需试用演示或商务咨询，工作日通过电话、微信或邮箱联系，并备注企业名称与来意。</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>官网与工作台</h3>
+        <ul>
+          <li>官网首页：<a href="https://mjvia.com" target="_blank" rel="noopener">mjvia.com</a></li>
+          <li>产品介绍：<a href="https://mjvia.com/product" target="_blank" rel="noopener">mjvia.com/product</a></li>
+          <li>价格方案：<a href="https://mjvia.com/pricing" target="_blank" rel="noopener">mjvia.com/pricing</a></li>
+          <li>在线工作台：<a href="https://app.mjvia.com/" target="_blank" rel="noopener">app.mjvia.com</a></li>
+        </ul>
+      </div>
+      <div class="contact-card">
+        <h3>联系方式</h3>
+        <ul>
+          <li>电话：<a href="tel:+8616600058831">166 0005 8831</a></li>
+          <li>电话：<a href="tel:+8618622134666">186 2213 4666</a></li>
+          <li>微信：xmfw0707（备注公司名称与来意）</li>
+          <li>邮箱：<a href="mailto:support@mjvia.com">support@mjvia.com</a></li>
+          <li>服务时段：工作日 9:00–18:00</li>
+        </ul>
+      </div>
+      <div class="contact-card">
+        <h3>运营主体与说明</h3>
+        <ul>
+          <li>运营主体：天津觅径科技有限公司</li>
+          <li>备案号：津ICP备2026009754号-2</li>
+          <li>小觅法务提供日常法务辅助，不是律师事务所，不提供执业法律意见。</li>
+          <li>重大、复杂法律事务请咨询执业律师。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap footer-inner">
     <div>小觅法务 · 中小企业 AI 法务助手</div>
@@ -484,6 +557,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   </div>
   <div class="wrap footer-contact">
     <div>天津觅径科技有限公司 · 电话 <a href="tel:+8616600058831">166 0005 8831</a> / <a href="tel:+8618622134666">186 2213 4666</a>（工作日 9:00–18:00）· 微信 xmfw0707 · 邮箱 <a href="mailto:support@mjvia.com">support@mjvia.com</a></div>
+    <div>津ICP备2026009754号-2 · 天津觅径科技有限公司</div>
     <div>本页截图与录屏取自测试租户；能力说明以产品实际页面为准。小觅法务提供日常法务辅助，不是律师事务所，不提供执业法律意见。</div>
   </div>
 </footer>
