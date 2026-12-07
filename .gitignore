@@ -1,2 +1,5 @@
 .preview/
 .DS_Store
+
+# demo package staging (build artifact)
+.demo-package-staging/
