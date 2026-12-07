@@ -3,3 +3,7 @@
 
 # demo package staging (build artifact)
 .demo-package-staging/
+.review-package-staging/
+
+# local packaging scripts
+.build_*.py
