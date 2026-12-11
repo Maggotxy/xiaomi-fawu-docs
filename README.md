@@ -1,6 +1,6 @@
 # 小觅法务产品介绍
 
-小觅法务自研企业法律智能体。静态介绍页由 GitHub Pages 从 main 根目录发布。
+小觅法务是天津觅经科技有限公司自研的企业法务智能体，面向中小企业的合同、用工、履约和回款事项。静态介绍页由 GitHub Pages 从 main 根目录发布。
 在线访问：https://maggotxy.github.io/xiaomi-fawu-docs/
 
 ---

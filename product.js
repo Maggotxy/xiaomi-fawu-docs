@@ -29,8 +29,10 @@ const calendar = 'r9-s-reminders.png';
 const archive = 'r9-s-contract-detail.png';
 const rules = 'r9-s-rules-page.png';
 const shots = [
+  [redlineShot,'合同修订与批注','对照原件','#demo'],
   [draft + 'draft-03-draft-top.png','软件委托开发合同','下载初稿',draftFile],
   [law,'《劳动合同法》原文与版本','查看答复',citation],
+  [rules,'公司规则与适用场景','查看合同模板','r9-s-templates-public.png'],
   [archive,'合同档案中的上传回稿入口','查看合同库','r9-s-contracts-list.png'],
   [calendar,'近期履约事项和日历','查看合同档案',archive]
 ];
@@ -113,16 +115,16 @@ all('.case-picker button').forEach((b,i) => b.onclick=()=>listCases(i));
 listCases(0);
 
 const slides = [
-  ['小觅法务，自研企业法律智能体'],
-  ['一份外包合同，签之前要谈什么？',['查看完整审查实拍',reviewShot,70,627,190]],
-  ['十个工作日是考核期限，不是到账日期。',['打开合同原件',source,70,630,135]],
-  ['修订稿新增审批约束，尚需谈定具体期限。',['下载带修订痕迹的 Word',revision,70,627,245],['下载净版 Word',clean,425,627,160]],
-  ['按谈好的条件，起草软件开发合同。',['打开软件开发合同初稿',draftFile,70,627,223]],
-  ['HR 可以从答复打开法条原文和出处。',['查看咨询答复与引用入口',citation,70,627,225],['打开法条原文实拍',law,453,627,176]],
-  ['决策模型筛选依据：质保规则不能直接回答预付款问题。',['查看演示企业的规则库',rules,69,625,219]],
-  ['比较客户回稿，确认后更新原有档案。',['打开合同档案实拍',archive,70,627,185],['查看履约日历',calendar,403,627,128]],
-  ['自研法律任务系统把企业资料、授权和版本接起来。'],
-  ['拿一份合同，问个你关心的问题。',['进入小觅法务工作台','https://app.mjvia.com/',73,484,195],['查看全部演示案例','#cases',73,531,170]]
+  ['小觅法务，天津觅经科技有限公司自主研发的企业法务智能体。'],
+  ['面向中小企业，结合公司规则和企业档案，协助处理合同、用工和履约。',['观看工作台实录','demo.mp4',70,632,160]],
+  ['将公司的签约要求、谈妥的合同版本和履约安排保存在企业工作台。'],
+  ['小觅可交付审查意见、合同初稿、带痕修订稿、用工材料清单、回稿差异和履约提醒。'],
+  ['自研法务任务系统判断委托，按事项查找企业资料，按权限与版本操作文书。'],
+  ['决策模型筛选适用规则。三年质保要求不决定预付款比例。',['打开公司规则库实拍',rules,69,626,190]],
+  ['合同审查和修订：十个工作日是考核期限，付款审批时间另需约定。',['下载合同原件',source,69,626,135],['下载带痕修订稿',revision,283,626,159],['下载净版合同',clean,523,626,141]],
+  ['用工咨询，核对法条原文及仍需确认的事实。',['查看咨询答复',citation,70,627,135],['打开法条原文实拍',law,328,627,181]],
+  ['新旧稿件对照后，确认合同版本并调整相应的履约提醒。',['查看合同档案',archive,70,624,132],['查看履约日历',calendar,326,624,137]],
+  ['小觅法务，企业法务智能体。',['进入企业法务工作台','https://app.mjvia.com/',73,487,200],['查看 11 个实操案例','#cases',73,537,176]]
 ];
 let mode, position, pages;
 const full=$('#full');
@@ -175,7 +177,7 @@ function display(index) {
     const [description,...links]=pages[index],frame=document.createElement('div');
     frame.className='pageframe';
     frame.append(img);
-    img.src='show-'+(index+1)+'.webp';
+    img.src='show-'+(index+1)+'.webp?v=business';
     img.alt=description;
     for(const entry of links){
       const [label,,x,y,width]=entry;

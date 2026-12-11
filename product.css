@@ -1,4 +1,4 @@
-@font-face{font-family:MjSerif;src:url(mijing-serif.woff2) format('woff2');font-display:swap;font-weight:400 700}
+@font-face{font-family:MjSerif;src:url(mijing-serif.woff2?v=business) format('woff2');font-display:swap;font-weight:400 700}
 :root{--paper:#fcfcfa;--ink:#162421;--prose:#43504d;--jade:#214e40;--line:#d8ddd9;--pale:#f0f2ef;--serif:MjSerif,'Songti SC',STSong,'Noto Serif SC',serif;--bar:78px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--bar);scrollbar-color:#7a958b var(--pale)}
@@ -52,6 +52,12 @@ p{overflow-wrap:anywhere}
 .intro{display:grid;grid-template-columns:1fr 1.06fr;gap:8%;align-items:start;margin-bottom:clamp(42px,4.5vw,75px)}
 .intro p,.comparison p,.rule p,#chapters p,.mechanism p{font-size:clamp(16px,1.23vw,20px);line-height:1.93;color:var(--prose)}
 .intro p+p{margin-top:.8em}
+.situations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6%;border-top:1px solid var(--line);padding-top:36px}
+.situations h3{font-family:var(--serif);font-weight:600;color:var(--jade);margin-bottom:14px}
+.situations p{font-size:clamp(16px,1.15vw,19px);line-height:1.9;color:var(--prose)}
+.practical{border-top:1px solid var(--line)}
+.workgrid figure{position:sticky;top:calc(var(--bar) + 28px)}
+.workgrid summary{padding-block:16px}
 .pair{display:grid;grid-template-columns:1.23fr 1fr;background:#ecefea}
 .document{background:white;margin:clamp(26px,3.2vw,54px);margin-right:0;box-shadow:0 10px 36px #1b322a0c;padding:clamp(28px,3vw,54px);display:flex;flex-direction:column}
 .document-head,.document-note,.filebar,figcaption{font-size:14px;color:#59645f;gap:14px}
@@ -161,6 +167,9 @@ nav{gap:26px}.site{display:none}.intro{gap:5%}
 .rule{grid-template-columns:39% 53%;gap:8%;padding:46px}.comparison{padding:36px}
 }
 @media(max-width:810px){
+.situations{grid-template-columns:1fr;gap:29px;padding-top:29px}.situations h3{font-size:22px;margin-bottom:6px}
+.workgrid figure{position:static}.workgrid summary{padding-block:14px}
+.workgrid:has(details[open]){gap:20px}
 :root{--bar:66px}.wrap{width:89%}.bar{gap:10px}.brand{font-size:22px;gap:8px}.brand svg{width:29px;height:29px}
 .entry{gap:16px}.entry .btn{padding:0 13px;height:38px;font-size:14px;gap:8px}
 #menu{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:43px}
