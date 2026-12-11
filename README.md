@@ -1,13 +1,13 @@
 # 小觅法务产品介绍
 
-静态图文文档站点，由 GitHub Pages 发布。
+小觅法务自研企业法律智能体。静态介绍页由 GitHub Pages 从 main 根目录发布。
 在线访问：https://maggotxy.github.io/xiaomi-fawu-docs/
 
 ---
 
 ## 官方渠道
 
-小觅法务由**天津觅径科技有限公司**运营，官网 <https://mjvia.com>。
+小觅法务由**天津觅经科技有限公司**运营，官网 <https://mjvia.com>。
 
 | 渠道 | 地址 |
 | --- | --- |
@@ -24,3 +24,9 @@
 - 备案：津ICP备2026009754号-2
 
 > 小觅法务提供日常法务辅助，不是律师事务所，不提供执业法律意见；重大、复杂法律事务请咨询执业律师。
+
+## 产品演示
+
+[在线放映](https://maggotxy.github.io/xiaomi-fawu-docs/#slides) · [原件与修订对照](https://maggotxy.github.io/xiaomi-fawu-docs/#demo) · [实操案例](https://maggotxy.github.io/xiaomi-fawu-docs/#cases)
+
+index.html、product.css 和 product.js 为产品介绍页。show-1.webp 至 show-10.webp 是可编辑演示稿的网页放映画面。工作台实录、截图和 Word 交付件取自本仓库已有演示账号资料。纸页城市与纸页拱门为本次制作的 AI 品牌概念图。标题字体使用 Noto Serif SC 子集，许可见 OFL.txt。
